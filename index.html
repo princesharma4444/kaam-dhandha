@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaam-Dhandha — B2B Directory & Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { background: #f3f4f6; font-family: system-ui, -apple-system, sans-serif; }
+    .hide-scroll::-webkit-scrollbar { display: none; }
+    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="flex justify-center min-h-screen">
+  <!-- App Container (Mobile-First, Centered on Laptop) -->
+  <div class="w-full max-w-md bg-white min-h-screen shadow-xl flex flex-col relative pb-20">
+    
+    <!-- Top Header -->
+    <header class="bg-emerald-800 text-white px-4 py-3 sticky top-0 z-20 shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">Kaam-Dhandha</h1>
+          <p class="text-[11px] text-emerald-100">Apna Kaam, Apna Dhandha — Direct Connect</p>
+        </div>
+        <span class="bg-emerald-600/80 border border-emerald-400/50 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+          🟢 <span id="live-count">6,345</span>+ Live
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="flex-1 p-4 space-y-4 overflow-y-auto">
+
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-content space-y-4">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-emerald-900">Batch 1: Free Founder Badge</p>
+            <p class="text-[11px] text-emerald-700" id="pricing-banner">First 500 Verified Businesses — ₹0</p>
+          </div>
+          <button onclick="switchTab('directory')" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+            Explore
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="switchTab('directory')" class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-left">
+            <div class="text-2xl">🏭</div>
+            <p class="font-bold text-sm text-blue-950 mt-1">B2B Directory</p>
+            <p class="text-[11px] text-blue-700">Solvent, Footwear, Foam</p>
+          </button>
+          <button onclick="switchTab('services')" class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-left">
+            <div class="text-2xl">⚖️</div>
+            <p class="font-bold text-sm text-amber-950 mt-1">CA & Legal Desk</p>
+            <p class="text-[11px] text-amber-700">GST, Returns, Accounts</p>
+          </button>
+          <button onclick="switchTab('services')" class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-left">
+            <div class="text-2xl">🛡️</div>
+            <p class="font-bold text-sm text-emerald-950 mt-1">Insurance & Loan</p>
+            <p class="text-[11px] text-emerald-700">Transit, MSME, CC/OD</p>
+          </button>
+          <button onclick="switchTab('jobs')" class="p-3 bg-purple-50 border border-purple-200 rounded-xl text-left">
+            <div class="text-2xl">🤝</div>
+            <p class="font-bold text-sm text-purple-950 mt-1">Jobs & HR Desk</p>
+            <p class="text-[11px] text-purple-700">Staff & Internships</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: DIRECTORY (With Category + City Filter) -->
+      <section id="tab-directory" class="tab-content hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-gray-900">B2B Business Directory</h2>
+          <span class="text-xs font-semibold text-emerald-700" id="result-count">Showing All</span>
+        </div>
+
+        <!-- Dual Filter Dropdowns -->
+        <div class="grid grid-cols-2 gap-2">
+          <select id="filter-category" onchange="renderBusinesses()" class="border border-gray-300 rounded-lg px-2.5 py-2 text-xs bg-white font-medium">
+            <option value="All">All Industries</option>
+            <option value="Solvent">Solvent</option>
+            <option value="Adhesive">Adhesive</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Paint">Paint Manufacturer</option>
+            <option value="Rubber">Rubber</option>
+            <option value="Polymer">Polymer</option>
+            <option value="Tin Containers">Tin Containers</option>
+            <option value="Corrugated Box">Corrugated Box</option>
+            <option value="Transporter">Transporter</option>
+          </select>
+
+          <select id="filter-city" onchange="renderBusinesses()" class="border border-gray-300 rounded-lg px-2.5 py-2 text-xs bg-white font-medium">
+            <option value="All">All Cities</option>
+            <option value="Greater Noida">Greater Noida</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Noida">Noida</option>
+            <option value="Moradabad">Moradabad</option>
+            <option value="Agra">Agra</option>
+          </select>
+        </div>
+
+        <!-- Quick City Chips -->
+        <div class="flex gap-1.5 overflow-x-auto hide-scroll pb-1">
+          <button onclick="setCityChip('All')" class="city-chip text-[11px] px-3 py-1 rounded-full bg-emerald-700 text-white whitespace-nowrap">All</button>
+          <button onclick="setCityChip('Greater Noida')" class="city-chip text-[11px] px-3 py-1 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Greater Noida</button>
+          <button onclick="setCityChip('Delhi')" class="city-chip text-[11px] px-3 py-1 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Delhi</button>
+          <button onclick="setCityChip('Noida')" class="city-chip text-[11px] px-3 py-1 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Noida</button>
+          <button onclick="setCityChip('Moradabad')" class="city-chip text-[11px] px-3 py-1 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Moradabad</button>
+        </div>
+
+        <!-- Directory List -->
+        <div id="business-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- TAB 3: SERVICES -->
+      <section id="tab-services" class="tab-content hidden space-y-3">
+        <h2 class="text-base font-bold text-gray-900">Verified Business Services</h2>
+        <div class="space-y-2.5">
+          <div class="p-3.5 border rounded-xl bg-amber-50/50 border-amber-200">
+            <h3 class="font-bold text-sm text-gray-900">⚖️ CA, Legal & Compliance Desk</h3>
+            <p class="text-xs text-gray-600 mt-0.5">4 CAs • 8-10 Legal Experts • Part-Time Accountants (GST, MSME, FSSAI, ITR, Audits)</p>
+          </div>
+          <div class="p-3.5 border rounded-xl bg-emerald-50/50 border-emerald-200">
+            <h3 class="font-bold text-sm text-gray-900">🛡️ Transit & Commercial Insurance</h3>
+            <p class="text-xs text-gray-600 mt-0.5">4 POSP/Broker Partners — Instant cargo transit, vehicle & godown policies</p>
+          </div>
+          <div class="p-3.5 border rounded-xl bg-blue-50/50 border-blue-200">
+            <h3 class="font-bold text-sm text-gray-900">🏦 Business Loans & Current Account</h3>
+            <p class="text-xs text-gray-600 mt-0.5">4 DSAs — MSME, Machinery Loans, Working Capital (CC/OD)</p>
+          </div>
+          <div class="p-3.5 border rounded-xl bg-indigo-50/50 border-indigo-200">
+            <h3 class="font-bold text-sm text-gray-900">💻 Prisud.Ai Software & Studio</h3>
+            <p class="text-xs text-gray-600 mt-0.5">Billing/Stock Web Apps (₹2,999+) & AI Product Photoshoots/Reels</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: JOBS & STAFF -->
+      <section id="tab-jobs" class="tab-content hidden space-y-3">
+        <h2 class="text-base font-bold text-gray-900">Rozgar, Staff & Internships</h2>
+        <div class="p-3.5 border rounded-xl bg-purple-50/60 border-purple-200 space-y-1">
+          <h3 class="font-bold text-sm text-purple-950">Guaranteed HR Hiring Desk</h3>
+          <p class="text-xs text-gray-700">12% of Annual CTC (Employer) • 20% of 1st Month Salary (Candidate)</p>
+          <p class="text-[11px] text-purple-700">Verified Karigar, Accountants, Sales Staff & Helpers</p>
+        </div>
+        <div class="p-3.5 border rounded-xl bg-gray-50 border-gray-200 space-y-1">
+          <h3 class="font-bold text-sm text-gray-900">Paid Internships</h3>
+          <p class="text-xs text-gray-700">Flat ₹999 – ₹1,499 employer fee for billing, social media & office interns.</p>
+        </div>
+      </section>
+
+      <!-- TAB 5: MY BUSINESS -->
+      <section id="tab-profile" class="tab-content hidden space-y-3">
+        <h2 class="text-base font-bold text-gray-900">My Business & Live Status</h2>
+        <div class="p-3.5 border rounded-xl bg-emerald-50 border-emerald-200">
+          <p class="text-xs text-emerald-800 font-semibold">Connection Status:</p>
+          <p class="text-sm font-bold text-emerald-950" id="sync-status">Demo Mode (Add Supabase Keys for Live Sync)</p>
+        </div>
+        <div class="p-3.5 border rounded-xl bg-white space-y-1">
+          <p class="text-sm font-bold text-gray-900">My Tickets / Active Requests</p>
+          <p class="text-xs text-gray-500">No active CA, Loan, or Insurance tickets yet.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom 5-Tab Navigation Bar -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-white border-t border-gray-200 flex justify-around py-2 z-30">
+      <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-emerald-700 font-bold" data-tab="home">
+        <span class="text-lg">🏠</span><span class="text-[10px]">Home</span>
+      </button>
+      <button onclick="switchTab('directory')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="directory">
+        <span class="text-lg">🏭</span><span class="text-[10px]">Directory</span>
+      </button>
+      <button onclick="switchTab('services')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="services">
+        <span class="text-lg">⚖️</span><span class="text-[10px]">Services</span>
+      </button>
+      <button onclick="switchTab('jobs')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="jobs">
+        <span class="text-lg">🤝</span><span class="text-[10px]">Jobs</span>
+      </button>
+      <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="profile">
+        <span class="text-lg">👤</span><span class="text-[10px]">My Biz</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    // === SUPABASE REAL-TIME SYNC CONFIG (Fill after Step 2) ===
+    const SUPABASE_URL = ""; 
+    const SUPABASE_KEY = ""; 
+    let db = null;
+
+    // Sample starter data (until Supabase connects)
+    let businesses = [
+      { name: "Novagrip Polychem India Pvt Ltd", category: "Adhesive", city: "Greater Noida", phone: "98XXXXXXXX", verified: true },
+      { name: "NCR Solvents & Chemicals", category: "Solvent", city: "Greater Noida", phone: "98XXXXXXXX", verified: true },
+      { name: "Capital Solvent Traders", category: "Solvent", city: "Delhi", phone: "98XXXXXXXX", verified: true },
+      { name: "Agra Footwear Components", category: "Footwear", city: "Agra", phone: "98XXXXXXXX", verified: true },
+      { name: "Sharma Corrugated Boxes", category: "Corrugated Box", city: "Noida", phone: "98XXXXXXXX", verified: true },
+      { name: "Apex Highway Transporters", category: "Transporter", city: "Delhi", phone: "98XXXXXXXX", verified: true }
+    ];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('text-emerald-700', 'font-bold');
+          btn.classList.remove('text-gray-500');
+        } else {
+          btn.classList.remove('text-emerald-700', 'font-bold');
+          btn.classList.add('text-gray-500');
+        }
+      });
+      if (tabId === 'directory') renderBusinesses();
+    }
+
+    function setCityChip(city) {
+      document.getElementById('filter-city').value = city;
+      document.querySelectorAll('.city-chip').forEach(c => {
+        if (c.textContent.includes(city) || (city === 'All' && c.textContent === 'All')) {
+          c.className = "city-chip text-[11px] px-3 py-1 rounded-full bg-emerald-700 text-white whitespace-nowrap";
+        } else {
+          c.className = "city-chip text-[11px] px-3 py-1 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap";
+        }
+      });
+      renderBusinesses();
+    }
+
+    function renderBusinesses() {
+      const cat = document.getElementById('filter-category').value;
+      const city = document.getElementById('filter-city').value;
+      const filtered = businesses.filter(b => 
+        (cat === 'All' || b.category === cat) &&
+        (city === 'All' || b.city === city)
+      );
+
+      document.getElementById('result-count').textContent = `Showing ${filtered.length} Verified`;
+      const container = document.getElementById('business-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-xs text-center text-gray-500 py-6">No business found for this filter.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(b => `
+        <div class="border border-gray-200 rounded-xl p-3 bg-white shadow-sm flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm text-gray-900">${b.name} ${b.verified ? '<span class="text-emerald-600 text-xs">✓</span>' : ''}</p>
+            <p class="text-[11px] text-gray-600">${b.category} • 📍 ${b.city}</p>
+          </div>
+          <a href="tel:${b.phone}" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Call</a>
+        </div>
+      `).join('');
+    }
+
+    // Initialize Supabase Realtime if keys are added
+    async function initRealtime() {
+      if (!SUPABASE_URL || !SUPABASE_KEY) return;
+      db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      document.getElementById('sync-status').textContent = "🟢 Live Sync Connected (Supabase)";
+      
+      const fetchLive = async () => {
+        const { data } = await db.from('businesses').select('*').eq('verified', true);
+        if (data && data.length) { businesses = data; renderBusinesses(); }
+      };
+
+      const fetchSettings = async () => {
+        const { data } = await db.from('app_settings').select('*').eq('id', 1).single();
+        if (data) {
+          document.getElementById('live-count').textContent = data.base_count.toLocaleString('en-IN');
+          document.getElementById('pricing-banner').textContent = data.pricing_mode === 'bumper_79' 
+            ? 'Bumper Offer: ₹79/mo • ₹790/yr' 
+            : 'First 500 Verified Businesses — ₹0';
+        }
+      };
+
+      await fetchLive();
+      await fetchSettings();
+
+      db.channel('live-updates')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'businesses' }, fetchLive)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, fetchSettings)
+        .subscribe();
+    }
+
+    renderBusinesses();
+    initRealtime();
+  </script>
+</body>
+</html>
