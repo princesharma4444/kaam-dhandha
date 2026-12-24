@@ -3,39 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaam-Dhandha — B2B Directory & Services</title>
+  <title>Kaam-Dhandha — All India B2B Directory, Services & Jobs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { background: #f3f4f6; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; color: #0f172a; }
     .hide-scroll::-webkit-scrollbar { display: none; }
     .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Responsive Wrapper: Mobile (full) | Tablet & Laptop (wide centered) -->
-  <div class="w-full max-w-6xl mx-auto bg-white min-h-screen shadow-sm flex flex-col relative pb-24 md:pb-10">
+  <!-- Responsive Wrapper (Extra bottom padding to prevent accidental clicks on bottom badges) -->
+  <div class="w-full max-w-6xl mx-auto bg-white min-h-screen shadow-sm flex flex-col relative pb-36 md:pb-16">
 
-    <!-- Top Header -->
-    <header class="bg-emerald-800 text-white px-4 md:px-6 py-3 sticky top-0 z-20 shadow">
+    <!-- Top Header (Royal Indigo / Navy Theme) -->
+    <header class="bg-slate-900 text-white px-4 md:px-6 py-3 sticky top-0 z-30 shadow-md">
       <div class="flex items-center justify-between gap-4">
         <div>
-          <h1 class="text-lg md:text-xl font-bold tracking-tight">Kaam-Dhandha</h1>
-          <p class="text-[11px] md:text-xs text-emerald-100">Apna Kaam, Apna Dhandha — Direct Connect</p>
+          <h1 class="text-lg md:text-xl font-extrabold tracking-tight text-white">
+            Kaam<span class="text-amber-400">-Dhandha</span>
+          </h1>
+          <p class="text-[11px] md:text-xs text-slate-300">All India B2B Directory • Services • Jobs</p>
         </div>
 
         <!-- Desktop/Tablet Top Nav -->
-        <nav class="hidden md:flex items-center gap-1 bg-emerald-900/50 p-1 rounded-xl text-xs font-medium">
-          <button onclick="switchTab('home')" class="nav-btn-desktop px-3 py-1.5 rounded-lg bg-white text-emerald-900 font-bold" data-tab="home">🏠 Home</button>
-          <button onclick="switchTab('directory')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-700" data-tab="directory">🏭 Directory</button>
-          <button onclick="switchTab('services')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-700" data-tab="services">⚖️ Services</button>
-          <button onclick="switchTab('jobs')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-700" data-tab="jobs">🤝 Jobs</button>
-          <button onclick="switchTab('profile')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-700" data-tab="profile">👤 My Biz / Login</button>
+        <nav class="hidden md:flex items-center gap-1 bg-slate-800 p-1 rounded-xl text-xs font-medium">
+          <button onclick="switchTab('home')" class="nav-btn-desktop px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold" data-tab="home">🏠 Home</button>
+          <button onclick="switchTab('directory')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-slate-200 hover:bg-slate-700" data-tab="directory">🏭 Directory</button>
+          <button onclick="switchTab('services')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-slate-200 hover:bg-slate-700" data-tab="services">⚖️ Services</button>
+          <button onclick="switchTab('jobs')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-slate-200 hover:bg-slate-700" data-tab="jobs">🤝 Jobs & WFH</button>
+          <button onclick="switchTab('profile')" class="nav-btn-desktop px-3 py-1.5 rounded-lg text-slate-200 hover:bg-slate-700" data-tab="profile">👤 My Biz / Login</button>
         </nav>
 
-        <span class="bg-emerald-600/80 border border-emerald-400/50 text-[11px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap">
-          🟢 <span id="live-count">6,345</span>+ Live
+        <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap">
+          ● <span id="live-count">6,345</span>+ Live
         </span>
       </div>
     </header>
@@ -45,19 +47,19 @@
 
       <!-- TAB 1: HOME -->
       <section id="tab-home" class="tab-content space-y-5">
-        <div class="bg-gradient-to-r from-emerald-900 to-emerald-700 text-white rounded-2xl p-4 md:p-6 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-block bg-amber-400 text-amber-950 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+        <div class="bg-gradient-to-r from-blue-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 md:p-6 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border border-slate-800">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
               Batch 1 Limited Offer
             </span>
             <h2 class="text-xl md:text-2xl font-extrabold leading-tight">Get Founder Batch FREE</h2>
-            <p class="text-sm text-emerald-100 flex items-center gap-2">
-              <span class="line-through text-emerald-200/80 text-base">₹149</span>
-              <span class="bg-white text-emerald-900 font-extrabold px-2 py-0.5 rounded text-base">₹0</span>
-              <span class="text-xs text-emerald-100">(First 500 Verified Businesses)</span>
+            <p class="text-sm text-slate-200 flex items-center gap-2">
+              <span class="line-through text-slate-400 text-base">₹149</span>
+              <span class="bg-amber-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-md text-base">₹0</span>
+              <span class="text-xs text-slate-300">(First 500 Verified Businesses)</span>
             </p>
           </div>
-          <button onclick="switchTab('profile')" class="bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow whitespace-nowrap transition">
+          <button onclick="switchTab('profile')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow whitespace-nowrap transition">
             Register Now →
           </button>
         </div>
@@ -65,110 +67,203 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           <button onclick="switchTab('directory')" class="p-4 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl text-left transition">
             <div class="text-3xl">🏭</div>
-            <p class="font-bold text-sm md:text-base text-blue-950 mt-2">B2B Directory</p>
-            <p class="text-[11px] md:text-xs text-blue-700 mt-0.5">Products, prices & contacts</p>
+            <p class="font-bold text-sm md:text-base text-slate-900 mt-2">All-India Directory</p>
+            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">Search items, services & area</p>
           </button>
           <button onclick="switchTab('services')" class="p-4 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl text-left transition">
             <div class="text-3xl">⚖️</div>
-            <p class="font-bold text-sm md:text-base text-amber-950 mt-2">CA & Legal Desk</p>
-            <p class="text-[11px] md:text-xs text-amber-700 mt-0.5">GST, Returns & Accounting</p>
+            <p class="font-bold text-sm md:text-base text-slate-900 mt-2">CA & Legal Desk</p>
+            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">GST, Returns & Accounting</p>
           </button>
           <button onclick="switchTab('services')" class="p-4 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl text-left transition">
             <div class="text-3xl">🛡️</div>
-            <p class="font-bold text-sm md:text-base text-emerald-950 mt-2">Insurance & Loan</p>
-            <p class="text-[11px] md:text-xs text-emerald-700 mt-0.5">Transit, MSME & CC/OD</p>
+            <p class="font-bold text-sm md:text-base text-slate-900 mt-2">Insurance & Loan</p>
+            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">Transit, MSME & CC/OD</p>
           </button>
-          <button onclick="switchTab('jobs')" class="p-4 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl text-left transition">
+          <button onclick="switchTab('jobs')" class="p-4 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl text-left transition">
             <div class="text-3xl">🤝</div>
-            <p class="font-bold text-sm md:text-base text-purple-950 mt-2">Rozgar & Staff</p>
-            <p class="text-[11px] md:text-xs text-purple-700 mt-0.5">Hire or apply for jobs</p>
+            <p class="font-bold text-sm md:text-base text-slate-900 mt-2">Jobs, WFH & Staff</p>
+            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">Part-Time, Full-Time, Freelancer</p>
           </button>
         </div>
       </section>
 
-      <!-- TAB 2: DIRECTORY (Zero Dummy Data) -->
+      <!-- TAB 2: DIRECTORY (Smart Search + Category + All-India City Filter) -->
       <section id="tab-directory" class="tab-content hidden space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-base md:text-lg font-bold text-gray-900">B2B Directory & Catalogue</h2>
-          <span class="text-xs font-semibold text-emerald-700" id="result-count">0 Listed</span>
+          <h2 class="text-base md:text-lg font-bold text-slate-900">All-India Business Directory</h2>
+          <span class="text-xs font-semibold text-indigo-700" id="result-count">0 Listed</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-2xl">
-          <select id="filter-category" onchange="renderBusinesses()" class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white font-medium">
-            <option value="All">All Industries / Services</option>
-            <option value="Solvent">Solvent</option>
-            <option value="Adhesive">Adhesive</option>
-            <option value="Footwear">Footwear</option>
-            <option value="Furniture">Furniture</option>
-            <option value="Paint">Paint Manufacturer</option>
-            <option value="Rubber">Rubber</option>
-            <option value="Polymer">Polymer</option>
-            <option value="Tin Containers">Tin Containers</option>
-            <option value="Corrugated Box">Corrugated Box</option>
-            <option value="Transporter">Transporter</option>
-            <option value="CA / Legal">CA / Legal Compliance</option>
-            <option value="Insurance / Loan">Insurance / Loan</option>
-            <option value="Other Service">Other Service Provider</option>
+        <!-- Search + Dual Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <input id="filter-search" oninput="renderBusinesses()" type="text"
+            placeholder="🔍 Search item, service or company..."
+            class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+          <select id="filter-category" onchange="renderBusinesses()" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white font-medium">
+            <option value="All">All Business Categories & Services</option>
+            <!-- Industrial & Manufacturing -->
+            <optgroup label="Industrial & Manufacturing">
+              <option value="Adhesive & Chemicals">Adhesive & Chemicals</option>
+              <option value="Solvent & Raw Materials">Solvent & Raw Materials</option>
+              <option value="Footwear & Leather">Footwear & Leather</option>
+              <option value="Furniture, Foam & Mattress">Furniture, Foam & Mattress</option>
+              <option value="Paint & Coatings">Paint & Coatings</option>
+              <option value="Rubber & Polymer">Rubber & Polymer</option>
+              <option value="Packaging, Box & Tin">Packaging, Box & Tin</option>
+              <option value="Hardware, Plywood & Tools">Hardware, Plywood & Tools</option>
+              <option value="Machinery & Spare Parts">Machinery & Spare Parts</option>
+              <option value="Electrical & Electronics">Electrical & Electronics</option>
+              <option value="Steel, Metal & Fabrication">Steel, Metal & Fabrication</option>
+              <option value="Plastic & Moulding">Plastic & Moulding</option>
+              <option value="Textiles, Garments & Fabric">Textiles, Garments & Fabric</option>
+            </optgroup>
+            <!-- Trade, Food & Retail -->
+            <optgroup label="Trade, Food & Retail">
+              <option value="Wholesale & Distribution">Wholesale & Distribution</option>
+              <option value="Food, Spices & FMCG">Food, Spices & FMCG</option>
+              <option value="Construction & Building Material">Construction & Building Material</option>
+              <option value="Auto Parts & Vehicles">Auto Parts & Vehicles</option>
+              <option value="Medical, Pharma & Cosmetics">Medical, Pharma & Cosmetics</option>
+              <option value="Printing & Signage">Printing & Signage</option>
+              <option value="Retail Shop & Showroom">Retail Shop & Showroom</option>
+              <option value="Salon, Beauty & Wellness">Salon, Beauty & Wellness</option>
+            </optgroup>
+            <!-- Services & Professionals -->
+            <optgroup label="Services & Professionals">
+              <option value="Transporter & Logistics">Transporter & Logistics</option>
+              <option value="CA, Tax & Legal Compliance">CA, Tax & Legal Compliance</option>
+              <option value="Accounting & Part-Time Finance">Accounting & Part-Time Finance</option>
+              <option value="Insurance & Business Loan">Insurance & Business Loan</option>
+              <option value="IT, Software & Digital Marketing">IT, Software & Digital Marketing</option>
+              <option value="HR, Staffing & Recruitment">HR, Staffing & Recruitment</option>
+              <option value="Real Estate & Property">Real Estate & Property</option>
+              <option value="Repair, Maintenance & Local Services">Repair, Maintenance & Local Services</option>
+              <option value="Other Business / Service">Other Business / Service</option>
+            </optgroup>
           </select>
 
-          <select id="filter-city" onchange="renderBusinesses()" class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white font-medium">
-            <option value="All">All Cities</option>
-            <option value="Greater Noida">Greater Noida</option>
-            <option value="Delhi">Delhi</option>
-            <option value="Noida">Noida</option>
-            <option value="Moradabad">Moradabad</option>
-            <option value="Agra">Agra</option>
-            <option value="Meerut">Meerut</option>
-            <option value="Panipat">Panipat</option>
+          <select id="filter-city" onchange="renderBusinesses()" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white font-medium">
+            <option value="All">All India (All Locations)</option>
+            <optgroup label="Delhi NCR & UP">
+              <option value="Delhi">Delhi</option>
+              <option value="Greater Noida">Greater Noida</option>
+              <option value="Noida">Noida</option>
+              <option value="Ghaziabad">Ghaziabad</option>
+              <option value="Gurugram">Gurugram</option>
+              <option value="Faridabad">Faridabad</option>
+              <option value="Moradabad">Moradabad</option>
+              <option value="Agra">Agra</option>
+              <option value="Meerut">Meerut</option>
+              <option value="Kanpur">Kanpur</option>
+              <option value="Lucknow">Lucknow</option>
+              <option value="Varanasi">Varanasi</option>
+              <option value="Bareilly">Bareilly</option>
+              <option value="Aligarh">Aligarh</option>
+              <option value="Saharaunpur">Saharanpur</option>
+            </optgroup>
+            <optgroup label="Haryana, Punjab & North">
+              <option value="Panipat">Panipat</option>
+              <option value="Sonipat">Sonipat</option>
+              <option value="Karnal">Karnal</option>
+              <option value="Rohtak">Rohtak</option>
+              <option value="Ambala">Ambala</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Ludhiana">Ludhiana</option>
+              <option value="Jalandhar">Jalandhar</option>
+              <option value="Amritsar">Amritsar</option>
+              <option value="Haridwar">Haridwar</option>
+              <option value="Dehradun">Dehradun</option>
+              <option value="Rudrapur">Rudrapur</option>
+              <option value="Baddi">Baddi (HP)</option>
+            </optgroup>
+            <optgroup label="West & Central India">
+              <option value="Jaipur">Jaipur</option>
+              <option value="Jodhpur">Jodhpur</option>
+              <option value="Udaipur">Udaipur</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Surat">Surat</option>
+              <option value="Vadodara">Vadodara</option>
+              <option value="Rajkot">Rajkot</option>
+              <option value="Vapi">Vapi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Navi Mumbai">Navi Mumbai</option>
+              <option value="Thane">Thane</option>
+              <option value="Pune">Pune</option>
+              <option value="Nagpur">Nagpur</option>
+              <option value="Nashik">Nashik</option>
+              <option value="Indore">Indore</option>
+              <option value="Bhopal">Bhopal</option>
+              <option value="Raipur">Raipur</option>
+            </optgroup>
+            <optgroup label="South & East India">
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Coimbatore">Coimbatore</option>
+              <option value="Kochi">Kochi</option>
+              <option value="Visakhapatnam">Visakhapatnam</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Howrah">Howrah</option>
+              <option value="Patna">Patna</option>
+              <option value="Ranchi">Ranchi</option>
+              <option value="Bhubaneswar">Bhubaneswar</option>
+              <option value="Guwahati">Guwahati</option>
+              <option value="Other India City">Other India City</option>
+            </optgroup>
           </select>
         </div>
 
+        <!-- Quick City Chips -->
         <div class="flex gap-2 overflow-x-auto hide-scroll pb-1">
-          <button onclick="setCityChip('All')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-emerald-700 text-white whitespace-nowrap">All</button>
-          <button onclick="setCityChip('Greater Noida')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Greater Noida</button>
-          <button onclick="setCityChip('Delhi')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Delhi</button>
-          <button onclick="setCityChip('Noida')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Noida</button>
-          <button onclick="setCityChip('Moradabad')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">📍 Moradabad</button>
+          <button onclick="setCityChip('All')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-900 text-white whitespace-nowrap">All India</button>
+          <button onclick="setCityChip('Delhi')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">📍 Delhi</button>
+          <button onclick="setCityChip('Greater Noida')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">📍 Greater Noida</button>
+          <button onclick="setCityChip('Noida')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">📍 Noida</button>
+          <button onclick="setCityChip('Mumbai')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">📍 Mumbai</button>
+          <button onclick="setCityChip('Ahmedabad')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">📍 Ahmedabad</button>
+          <button onclick="setCityChip('Bengaluru')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">📍 Bengaluru</button>
         </div>
 
         <div id="business-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- TAB 3: SERVICES (Now Fully Live with Direct Request Buttons) -->
+      <!-- TAB 3: SERVICES -->
       <section id="tab-services" class="tab-content hidden space-y-4">
-        <h2 class="text-base md:text-lg font-bold text-gray-900">Verified Business Services</h2>
+        <h2 class="text-base md:text-lg font-bold text-slate-900">Verified Business Services</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="p-4 border rounded-2xl bg-amber-50/60 border-amber-200 flex flex-col justify-between gap-3">
+          <div class="p-4 border rounded-2xl bg-amber-50/70 border-amber-200 flex flex-col justify-between gap-3">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-gray-900">⚖️ CA, Legal & Compliance Desk</h3>
-              <p class="text-xs text-gray-600 mt-1">GST Registration & Returns, MSME, FSSAI, ITR, Audits & Part-Time Accountants.</p>
+              <h3 class="font-bold text-sm md:text-base text-slate-900">⚖️ CA, Legal & Compliance Desk</h3>
+              <p class="text-xs text-slate-600 mt-1">GST Registration & Returns, MSME, FSSAI, ITR, Audits & Part-Time Accountants.</p>
             </div>
-            <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe CA / Legal / GST Compliance service chahiye.')" class="w-fit bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl">
+            <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe CA / Legal / GST Compliance service chahiye.')" class="w-fit bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl">
               Request Callback →
             </button>
           </div>
-          <div class="p-4 border rounded-2xl bg-emerald-50/60 border-emerald-200 flex flex-col justify-between gap-3">
+          <div class="p-4 border rounded-2xl bg-emerald-50/70 border-emerald-200 flex flex-col justify-between gap-3">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-gray-900">🛡️ Transit & Commercial Insurance</h3>
-              <p class="text-xs text-gray-600 mt-1">Instant cargo transit, factory/godown fire, and commercial vehicle policies.</p>
+              <h3 class="font-bold text-sm md:text-base text-slate-900">🛡️ Transit & Commercial Insurance</h3>
+              <p class="text-xs text-slate-600 mt-1">Instant cargo transit, factory/godown fire, and commercial vehicle policies.</p>
             </div>
-            <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe Transit / Commercial Insurance quote chahiye.')" class="w-fit bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
+            <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe Transit / Commercial Insurance quote chahiye.')" class="w-fit bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl">
               Get Insurance Quote →
             </button>
           </div>
-          <div class="p-4 border rounded-2xl bg-blue-50/60 border-blue-200 flex flex-col justify-between gap-3">
+          <div class="p-4 border rounded-2xl bg-blue-50/70 border-blue-200 flex flex-col justify-between gap-3">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-gray-900">🏦 Business Loans & Current Account</h3>
-              <p class="text-xs text-gray-600 mt-1">MSME Loans, Machinery Finance, and Working Capital (CC/OD) via verified DSAs.</p>
+              <h3 class="font-bold text-sm md:text-base text-slate-900">🏦 Business Loans & Current Account</h3>
+              <p class="text-xs text-slate-600 mt-1">MSME Loans, Machinery Finance, and Working Capital (CC/OD) via verified DSAs.</p>
             </div>
             <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe Business Loan / CC-OD limit ki jankari chahiye.')" class="w-fit bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
               Apply for Loan →
             </button>
           </div>
-          <div class="p-4 border rounded-2xl bg-indigo-50/60 border-indigo-200 flex flex-col justify-between gap-3">
+          <div class="p-4 border rounded-2xl bg-indigo-50/70 border-indigo-200 flex flex-col justify-between gap-3">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-gray-900">💻 Prisud.Ai Software & Studio</h3>
-              <p class="text-xs text-gray-600 mt-1">Billing, Stock & Staff Web Apps (₹2,999+) & AI Product Photoshoots/Reels.</p>
+              <h3 class="font-bold text-sm md:text-base text-slate-900">💻 Prisud.Ai Software & Studio</h3>
+              <p class="text-xs text-slate-600 mt-1">Billing, Stock & Staff Web Apps (₹2,999+) & AI Product Photoshoots/Reels.</p>
             </div>
             <button onclick="openWhatsApp('Hello Prisud.Ai, mujhe business software / AI video demo dekhna hai.')" class="w-fit bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
               Book Free Demo →
@@ -177,33 +272,49 @@
         </div>
       </section>
 
-      <!-- TAB 4: JOBS & INTERNSHIPS (Now Fully Live with Working Inquiry Forms) -->
+      <!-- TAB 4: JOBS, PART-TIME, WFH & FREELANCER -->
       <section id="tab-jobs" class="tab-content hidden space-y-4">
-        <h2 class="text-base md:text-lg font-bold text-gray-900">Rozgar, Staff & Internships</h2>
+        <h2 class="text-base md:text-lg font-bold text-slate-900">Rozgar, Staff, WFH & Freelancers</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 border rounded-2xl bg-purple-50/60 border-purple-200 space-y-3">
+          <!-- Employer Form -->
+          <div class="p-4 border rounded-2xl bg-indigo-50/70 border-indigo-200 space-y-3">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-purple-950">🏢 Employers: Hire Staff / Interns</h3>
-              <p class="text-xs text-gray-700 mt-0.5">Verified Karigar, Accountants, Sales Staff, Helpers & Office Interns.</p>
+              <h3 class="font-bold text-sm md:text-base text-slate-900">🏢 Employers: Find Candidate / Hire Staff</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Part-Time Accountant, Manager, Sales Staff, Karigar, WFH & Interns.</p>
             </div>
-            <form onsubmit="submitJobRequest(event, 'Hire Staff')" class="space-y-2">
-              <input id="hire-biz" type="text" required placeholder="Company / Shop Name" class="w-full border border-purple-200 rounded-xl px-3 py-2 text-xs bg-white" />
-              <input id="hire-role" type="text" required placeholder="Role Needed (e.g. Accountant, Helper)" class="w-full border border-purple-200 rounded-xl px-3 py-2 text-xs bg-white" />
-              <input id="hire-city" type="text" required placeholder="City & Salary Range" class="w-full border border-purple-200 rounded-xl px-3 py-2 text-xs bg-white" />
-              <button type="submit" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs py-2.5 rounded-xl">Post Requirement (WhatsApp)</button>
+            <form onsubmit="submitJobRequest(event, 'Hire Staff')" class="space-y-2.5">
+              <input id="hire-biz" type="text" required placeholder="Company / Shop Name" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white" />
+              <select id="hire-type" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white font-medium">
+                <option value="Full-Time">Job Type: Full-Time</option>
+                <option value="Part-Time">Job Type: Part-Time</option>
+                <option value="Work From Home (WFH)">Job Type: Work From Home (WFH)</option>
+                <option value="Freelancer">Job Type: Freelancer</option>
+                <option value="Internship">Job Type: Internship</option>
+              </select>
+              <input id="hire-role" type="text" required placeholder="Role (e.g. Accountant, Manager, Tally, Helper)" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white" />
+              <input id="hire-city" type="text" required placeholder="City / Location & Budget/Salary" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white" />
+              <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs py-2.5 rounded-xl">Find Candidate (WhatsApp)</button>
             </form>
           </div>
 
-          <div class="p-4 border rounded-2xl bg-gray-50 border-gray-200 space-y-3">
+          <!-- Candidate Form -->
+          <div class="p-4 border rounded-2xl bg-slate-50 border-slate-200 space-y-3">
             <div>
-              <h3 class="font-bold text-sm md:text-base text-gray-900">🧑‍💼 Candidates: Apply for Job / Internship</h3>
-              <p class="text-xs text-gray-700 mt-0.5">Share your details to connect with verified employers.</p>
+              <h3 class="font-bold text-sm md:text-base text-slate-900">🧑‍💼 Candidates: Apply for Job</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Choose your preferred work type and share details.</p>
             </div>
-            <form onsubmit="submitJobRequest(event, 'Apply Job')" class="space-y-2">
-              <input id="cand-name" type="text" required placeholder="Your Full Name" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white" />
-              <input id="cand-role" type="text" required placeholder="Work / Skill (e.g. Tally, Billing, Sales)" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white" />
-              <input id="cand-city" type="text" required placeholder="Preferred City" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs bg-white" />
-              <button type="submit" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold text-xs py-2.5 rounded-xl">Apply Now (WhatsApp)</button>
+            <form onsubmit="submitJobRequest(event, 'Apply Job')" class="space-y-2.5">
+              <input id="cand-name" type="text" required placeholder="Your Full Name" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
+              <select id="cand-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white font-medium">
+                <option value="Full-Time">Preferred: Full-Time</option>
+                <option value="Part-Time">Preferred: Part-Time</option>
+                <option value="Work From Home (WFH)">Preferred: Work From Home (WFH)</option>
+                <option value="Freelancer">Preferred: Freelancer</option>
+                <option value="Internship">Preferred: Internship</option>
+              </select>
+              <input id="cand-role" type="text" required placeholder="Work / Skill (e.g. Accountant, Manager, Sales, Tally)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
+              <input id="cand-city" type="text" required placeholder="Preferred City / Remote" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
+              <button type="submit" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs py-2.5 rounded-xl">Apply Now (WhatsApp)</button>
             </form>
           </div>
         </div>
@@ -213,78 +324,102 @@
       <section id="tab-profile" class="tab-content hidden space-y-4">
 
         <!-- AUTH VIEW -->
-        <div id="auth-view" class="max-w-md mx-auto bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex bg-gray-100 p-1 rounded-xl text-xs font-bold">
-            <button id="btn-show-login" onclick="toggleAuthMode('login')" class="flex-1 py-2 rounded-lg bg-white shadow-sm text-emerald-900">Login</button>
-            <button id="btn-show-signup" onclick="toggleAuthMode('signup')" class="flex-1 py-2 rounded-lg text-gray-600">New Business Sign Up</button>
+        <div id="auth-view" class="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
+            <button id="btn-show-login" onclick="toggleAuthMode('login')" class="flex-1 py-2 rounded-lg bg-white shadow-sm text-slate-900">Login</button>
+            <button id="btn-show-signup" onclick="toggleAuthMode('signup')" class="flex-1 py-2 rounded-lg text-slate-600">New Business Sign Up</button>
           </div>
 
           <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Registered Mobile Number</label>
-              <input id="login-phone" type="tel" required placeholder="e.g. 9876543210" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Registered Mobile Number</label>
+              <input id="login-phone" type="tel" required placeholder="e.g. 9876543210" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Password</label>
-              <input id="login-password" type="password" required placeholder="Enter password" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+              <input id="login-password" type="password" required placeholder="Enter password" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
             </div>
-            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm py-2.5 rounded-xl">Login to My Business</button>
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm py-2.5 rounded-xl">Login to My Business</button>
           </form>
 
           <form id="signup-form" onsubmit="handleSignup(event)" class="hidden space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Account Type</label>
-              <select id="su-type" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white">
-                <option value="Company">Company / Manufacturer</option>
-                <option value="Business">Business / Trader / Wholesaler</option>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Account Type</label>
+              <select id="su-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+                <option value="Company / Manufacturer">Company / Manufacturer</option>
+                <option value="Business / Trader">Business / Trader / Wholesaler</option>
                 <option value="Service Provider">Service Provider (CA / Legal / Loan / Other)</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Business / Company Name</label>
-              <input id="su-name" type="text" required placeholder="e.g. ABC Chemicals Pvt Ltd" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Business / Company Name</label>
+              <input id="su-name" type="text" required placeholder="e.g. ABC Enterprises" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1">Category</label>
-                <select id="su-category" class="w-full border border-gray-300 rounded-xl px-2 py-2 text-xs bg-white">
-                  <option value="Solvent">Solvent</option>
-                  <option value="Adhesive">Adhesive</option>
-                  <option value="Footwear">Footwear</option>
-                  <option value="Furniture">Furniture</option>
-                  <option value="Paint">Paint Manufacturer</option>
-                  <option value="Rubber">Rubber</option>
-                  <option value="Polymer">Polymer</option>
-                  <option value="Tin Containers">Tin Containers</option>
-                  <option value="Corrugated Box">Corrugated Box</option>
-                  <option value="Transporter">Transporter</option>
-                  <option value="CA / Legal">CA / Legal Compliance</option>
-                  <option value="Insurance / Loan">Insurance / Loan</option>
-                  <option value="Other Service">Other Service Provider</option>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                <select id="su-category" class="w-full border border-slate-300 rounded-xl px-2 py-2 text-xs bg-white">
+                  <option value="Adhesive & Chemicals">Adhesive & Chemicals</option>
+                  <option value="Solvent & Raw Materials">Solvent & Raw Materials</option>
+                  <option value="Footwear & Leather">Footwear & Leather</option>
+                  <option value="Furniture, Foam & Mattress">Furniture, Foam & Mattress</option>
+                  <option value="Paint & Coatings">Paint & Coatings</option>
+                  <option value="Rubber & Polymer">Rubber & Polymer</option>
+                  <option value="Packaging, Box & Tin">Packaging, Box & Tin</option>
+                  <option value="Hardware, Plywood & Tools">Hardware, Plywood & Tools</option>
+                  <option value="Wholesale & Distribution">Wholesale & Distribution</option>
+                  <option value="Food, Spices & FMCG">Food, Spices & FMCG</option>
+                  <option value="Textiles, Garments & Fabric">Textiles, Garments & Fabric</option>
+                  <option value="Transporter & Logistics">Transporter & Logistics</option>
+                  <option value="CA, Tax & Legal Compliance">CA, Tax & Legal Compliance</option>
+                  <option value="Accounting & Part-Time Finance">Accounting & Part-Time Finance</option>
+                  <option value="Insurance & Business Loan">Insurance & Business Loan</option>
+                  <option value="IT, Software & Digital Marketing">IT, Software & Digital Marketing</option>
+                  <option value="Other Business / Service">Other Business / Service</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1">City</label>
-                <select id="su-city" class="w-full border border-gray-300 rounded-xl px-2 py-2 text-xs bg-white">
-                  <option value="Greater Noida">Greater Noida</option>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">City / Location</label>
+                <select id="su-city" class="w-full border border-slate-300 rounded-xl px-2 py-2 text-xs bg-white">
                   <option value="Delhi">Delhi</option>
+                  <option value="Greater Noida">Greater Noida</option>
                   <option value="Noida">Noida</option>
+                  <option value="Ghaziabad">Ghaziabad</option>
+                  <option value="Gurugram">Gurugram</option>
+                  <option value="Faridabad">Faridabad</option>
                   <option value="Moradabad">Moradabad</option>
                   <option value="Agra">Agra</option>
                   <option value="Meerut">Meerut</option>
+                  <option value="Kanpur">Kanpur</option>
+                  <option value="Lucknow">Lucknow</option>
                   <option value="Panipat">Panipat</option>
+                  <option value="Sonipat">Sonipat</option>
+                  <option value="Karnal">Karnal</option>
+                  <option value="Jaipur">Jaipur</option>
+                  <option value="Ahmedabad">Ahmedabad</option>
+                  <option value="Surat">Surat</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Pune">Pune</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Kolkata">Kolkata</option>
+                  <option value="Indore">Indore</option>
+                  <option value="Ludhiana">Ludhiana</option>
+                  <option value="Chandigarh">Chandigarh</option>
+                  <option value="Other India City">Other India City</option>
                 </select>
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile Number (Login ID & Public Contact)</label>
-              <input id="su-phone" type="tel" required placeholder="10-digit mobile number" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (Login ID & Public Contact)</label>
+              <input id="su-phone" type="tel" required placeholder="10-digit mobile number" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-700 mb-1">Create Password</label>
-              <input id="su-password" type="password" required minlength="4" placeholder="Min 4 characters" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Create Password</label>
+              <input id="su-password" type="password" required minlength="4" placeholder="Min 4 characters" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
             </div>
-            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm py-2.5 rounded-xl">Create Free Founder Account (₹0)</button>
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm py-2.5 rounded-xl">Create Free Founder Account (₹0)</button>
           </form>
 
           <p id="auth-msg" class="text-xs text-center font-semibold text-red-600"></p>
@@ -292,31 +427,31 @@
 
         <!-- LOGGED-IN DASHBOARD VIEW -->
         <div id="dashboard-view" class="hidden space-y-4">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-700 text-white px-2 py-0.5 rounded-full" id="dash-type">Business</span>
-              <h2 class="text-lg font-bold text-emerald-950 mt-1" id="dash-name">My Business</h2>
-              <p class="text-xs text-emerald-800" id="dash-meta">Category • City • Contact</p>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full" id="dash-type">Business</span>
+              <h2 class="text-lg font-bold mt-1" id="dash-name">My Business</h2>
+              <p class="text-xs text-slate-300" id="dash-meta">Category • City • Contact</p>
             </div>
-            <button onclick="handleLogout()" class="bg-white border border-gray-300 text-gray-700 text-xs font-bold px-4 py-2 rounded-xl hover:bg-gray-50 self-start">Logout</button>
+            <button onclick="handleLogout()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-4 py-2 rounded-xl self-start">Logout</button>
           </div>
 
-          <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-            <h3 class="text-sm font-bold text-gray-900">➕ Add Product / Service (Shown in Directory)</h3>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">➕ Add Product / Service (Shown in Directory & Search)</h3>
             <form onsubmit="handleAddOffering(event)" class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
-              <input id="item-name" type="text" required placeholder="Product or Service Name" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
-              <input id="item-price" type="text" placeholder="Price (Optional, e.g. ₹500/kg)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
-              <input id="item-contact" type="tel" placeholder="Service Number (Optional)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
-              <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2 rounded-xl">Add Item</button>
+              <input id="item-name" type="text" required placeholder="Product or Service Name" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+              <input id="item-price" type="text" placeholder="Price (Optional, e.g. ₹500/kg)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+              <input id="item-contact" type="tel" placeholder="Service Number (Optional)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+              <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs px-4 py-2 rounded-xl">Add Item</button>
             </form>
           </div>
 
-          <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
-            <h3 class="text-sm font-bold text-gray-900">📦 My Products & Services</h3>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900">📦 My Products & Services</h3>
             <div id="my-offerings-list" class="space-y-2"></div>
           </div>
 
-          <p class="text-[11px] text-gray-500 text-center" id="sync-status">Mode: Local Storage (Paste Supabase keys below for Cloud Sync)</p>
+          <p class="text-[11px] text-slate-500 text-center" id="sync-status">Mode: Local Storage (Add Supabase keys for Cloud Sync)</p>
         </div>
 
       </section>
@@ -324,49 +459,49 @@
     </main>
 
     <!-- Business Details Modal -->
-    <div id="detail-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div id="detail-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-5 space-y-4 shadow-xl">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span id="modal-type" class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full"></span>
-            <h3 id="modal-name" class="text-lg font-bold text-gray-900 mt-1"></h3>
-            <p id="modal-meta" class="text-xs text-gray-600"></p>
+            <span id="modal-type" class="text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full"></span>
+            <h3 id="modal-name" class="text-lg font-bold text-slate-900 mt-1"></h3>
+            <p id="modal-meta" class="text-xs text-slate-600"></p>
           </div>
-          <button onclick="closeDetailModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg">✕</button>
+          <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
         </div>
         <div class="border-t pt-3 space-y-2">
-          <h4 class="text-xs font-bold uppercase text-gray-500 tracking-wide">Products / Services & Pricing</h4>
+          <h4 class="text-xs font-bold uppercase text-slate-500 tracking-wide">Products / Services & Pricing</h4>
           <div id="modal-offerings" class="space-y-2"></div>
         </div>
         <div class="border-t pt-3 flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold text-gray-700" id="modal-phone-text"></span>
-          <a id="modal-call-btn" href="#" class="bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl">Call Now</a>
+          <span class="text-xs font-semibold text-slate-700" id="modal-phone-text"></span>
+          <a id="modal-call-btn" href="#" class="bg-slate-900 text-amber-400 text-xs font-bold px-4 py-2 rounded-xl">Call Now</a>
         </div>
       </div>
     </div>
 
-    <!-- Hidden-Number Floating WhatsApp Button -->
+    <!-- Hidden-Number Floating WhatsApp Button (Raised safely above mobile nav) -->
     <button onclick="openWhatsApp('Hello Kaam-Dhandha team, I need more details.')" aria-label="Chat on WhatsApp"
-      class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition">
+      class="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-40 bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition">
       <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.4 1.3-1.93 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.01.89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.34.07.12.07.72-.17 1.4z"/></svg>
       <span>WhatsApp</span>
     </button>
 
-    <!-- Mobile Bottom 5-Tab Navigation -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around py-2 z-30">
-      <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-emerald-700 font-bold" data-tab="home">
+    <!-- Mobile Bottom 5-Tab Navigation (High z-index & extra clearance) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2.5 pb-4 z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-indigo-700 font-bold" data-tab="home">
         <span class="text-lg">🏠</span><span class="text-[10px]">Home</span>
       </button>
-      <button onclick="switchTab('directory')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="directory">
+      <button onclick="switchTab('directory')" class="nav-btn flex flex-col items-center text-slate-500" data-tab="directory">
         <span class="text-lg">🏭</span><span class="text-[10px]">Directory</span>
       </button>
-      <button onclick="switchTab('services')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="services">
+      <button onclick="switchTab('services')" class="nav-btn flex flex-col items-center text-slate-500" data-tab="services">
         <span class="text-lg">⚖️</span><span class="text-[10px]">Services</span>
       </button>
-      <button onclick="switchTab('jobs')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="jobs">
+      <button onclick="switchTab('jobs')" class="nav-btn flex flex-col items-center text-slate-500" data-tab="jobs">
         <span class="text-lg">🤝</span><span class="text-[10px]">Jobs</span>
       </button>
-      <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center text-gray-500" data-tab="profile">
+      <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center text-slate-500" data-tab="profile">
         <span class="text-lg">👤</span><span class="text-[10px]">My Biz</span>
       </button>
     </nav>
@@ -384,22 +519,22 @@
     function submitJobRequest(e, kind) {
       e.preventDefault();
       if (kind === 'Hire Staff') {
-        const msg = `Kaam-Dhandha Hire Request:\nCompany: ${document.getElementById('hire-biz').value}\nRole: ${document.getElementById('hire-role').value}\nCity/Salary: ${document.getElementById('hire-city').value}`;
+        const msg = `Kaam-Dhandha Hire Request:\nCompany: ${document.getElementById('hire-biz').value}\nJob Type: ${document.getElementById('hire-type').value}\nRole: ${document.getElementById('hire-role').value}\nCity/Salary: ${document.getElementById('hire-city').value}`;
         openWhatsApp(msg);
       } else {
-        const msg = `Kaam-Dhandha Job Application:\nName: ${document.getElementById('cand-name').value}\nSkill/Role: ${document.getElementById('cand-role').value}\nCity: ${document.getElementById('cand-city').value}`;
+        const msg = `Kaam-Dhandha Job Application:\nName: ${document.getElementById('cand-name').value}\nPreferred Job Type: ${document.getElementById('cand-type').value}\nSkill/Role: ${document.getElementById('cand-role').value}\nCity: ${document.getElementById('cand-city').value}`;
         openWhatsApp(msg);
       }
       e.target.reset();
     }
 
-    // === SUPABASE CLOUD SYNC CONFIG (Optional: paste URL & anon key) ===
+    // === SUPABASE CLOUD SYNC CONFIG (Optional) ===
     const SUPABASE_URL = "";
     const SUPABASE_KEY = "";
     let db = null;
 
-    // === DATA & SESSION (Clean start, zero dummy data) ===
-    const STORAGE_KEY = 'kd_businesses_v2';
+    // === DATA & SESSION ===
+    const STORAGE_KEY = 'kd_businesses_v3';
     const SESSION_KEY = 'kd_session_phone';
     let businesses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let currentUserPhone = localStorage.getItem(SESSION_KEY) || null;
@@ -413,15 +548,16 @@
       document.getElementById('tab-' + tabId).classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('text-emerald-700', btn.dataset.tab === tabId);
-        btn.classList.toggle('font-bold', btn.dataset.tab === tabId);
-        btn.classList.toggle('text-gray-500', btn.dataset.tab !== tabId);
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('text-indigo-700', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-slate-500', !active);
       });
 
       document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
         btn.className = btn.dataset.tab === tabId
-          ? "nav-btn-desktop px-3 py-1.5 rounded-lg bg-white text-emerald-900 font-bold"
-          : "nav-btn-desktop px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-700";
+          ? "nav-btn-desktop px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold"
+          : "nav-btn-desktop px-3 py-1.5 rounded-lg text-slate-200 hover:bg-slate-700";
       });
 
       if (tabId === 'directory') renderBusinesses();
@@ -432,8 +568,8 @@
       const isLogin = mode === 'login';
       document.getElementById('login-form').classList.toggle('hidden', !isLogin);
       document.getElementById('signup-form').classList.toggle('hidden', isLogin);
-      document.getElementById('btn-show-login').className = isLogin ? "flex-1 py-2 rounded-lg bg-white shadow-sm text-emerald-900" : "flex-1 py-2 rounded-lg text-gray-600";
-      document.getElementById('btn-show-signup').className = !isLogin ? "flex-1 py-2 rounded-lg bg-white shadow-sm text-emerald-900" : "flex-1 py-2 rounded-lg text-gray-600";
+      document.getElementById('btn-show-login').className = isLogin ? "flex-1 py-2 rounded-lg bg-white shadow-sm text-slate-900" : "flex-1 py-2 rounded-lg text-slate-600";
+      document.getElementById('btn-show-signup').className = !isLogin ? "flex-1 py-2 rounded-lg bg-white shadow-sm text-slate-900" : "flex-1 py-2 rounded-lg text-slate-600";
       document.getElementById('auth-msg').textContent = '';
     }
 
@@ -495,12 +631,12 @@
 
       const list = document.getElementById('my-offerings-list');
       list.innerHTML = (!user.offerings || user.offerings.length === 0)
-        ? `<p class="text-xs text-gray-500">Abhi koi product ya service add nahi hui hai. Upar form se add karein.</p>`
+        ? `<p class="text-xs text-slate-500">Abhi koi product ya service add nahi hui hai. Upar form se add karein.</p>`
         : user.offerings.map((item, idx) => `
-          <div class="flex items-center justify-between border border-gray-200 rounded-xl px-3 py-2 text-xs bg-gray-50">
+          <div class="flex items-center justify-between border border-slate-200 rounded-xl px-3 py-2 text-xs bg-slate-50">
             <div>
-              <p class="font-bold text-gray-900">${item.name}</p>
-              <p class="text-gray-600">${item.price ? `Price: ${item.price}` : 'Price on Request'} ${item.contact ? `• 📞 ${item.contact}` : ''}</p>
+              <p class="font-bold text-slate-900">${item.name}</p>
+              <p class="text-slate-600">${item.price ? `Price: ${item.price}` : 'Price on Request'} ${item.contact ? `• 📞 ${item.contact}` : ''}</p>
             </div>
             <button onclick="deleteOffering(${idx})" class="text-red-600 font-bold px-2">Delete</button>
           </div>
@@ -535,29 +671,39 @@
     function setCityChip(city) {
       document.getElementById('filter-city').value = city;
       document.querySelectorAll('.city-chip').forEach(c => {
-        c.className = (c.textContent.includes(city) || (city === 'All' && c.textContent === 'All'))
-          ? "city-chip text-xs px-3.5 py-1.5 rounded-full bg-emerald-700 text-white whitespace-nowrap"
-          : "city-chip text-xs px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap";
+        const match = c.textContent.includes(city) || (city === 'All' && c.textContent === 'All India');
+        c.className = match
+          ? "city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-900 text-white whitespace-nowrap"
+          : "city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap";
       });
       renderBusinesses();
     }
 
     function renderBusinesses() {
+      const query = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
       const cat = document.getElementById('filter-category').value;
       const city = document.getElementById('filter-city').value;
-      const filtered = businesses.filter(b =>
-        (cat === 'All' || b.category === cat) &&
-        (city === 'All' || b.city === city)
-      );
+
+      const filtered = businesses.filter(b => {
+        const matchCat = (cat === 'All' || b.category === cat);
+        const matchCity = (city === 'All' || b.city === city);
+        const itemsText = (b.offerings || []).map(o => o.name).join(' ').toLowerCase();
+        const matchQuery = !query ||
+          b.name.toLowerCase().includes(query) ||
+          b.category.toLowerCase().includes(query) ||
+          b.city.toLowerCase().includes(query) ||
+          itemsText.includes(query);
+        return matchCat && matchCity && matchQuery;
+      });
 
       document.getElementById('result-count').textContent = `${filtered.length} Listed`;
       const container = document.getElementById('business-list');
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="col-span-full text-center py-10 px-4 border border-dashed border-gray-300 rounded-2xl bg-gray-50">
-            <p class="text-sm font-semibold text-gray-700">No businesses listed yet</p>
-            <p class="text-xs text-gray-500 mt-1">Sign up in "My Biz / Login" to list your business, products, prices & services FREE.</p>
-            <button onclick="switchTab('profile')" class="mt-3 bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">
+          <div class="col-span-full text-center py-10 px-4 border border-dashed border-slate-300 rounded-2xl bg-slate-50">
+            <p class="text-sm font-semibold text-slate-700">No businesses found</p>
+            <p class="text-xs text-slate-500 mt-1">Sign up in "My Biz / Login" to list your business, products, prices & services FREE.</p>
+            <button onclick="switchTab('profile')" class="mt-3 bg-slate-900 text-amber-400 text-xs font-bold px-4 py-2 rounded-lg">
               Register Your Business
             </button>
           </div>`;
@@ -565,16 +711,16 @@
       }
 
       container.innerHTML = filtered.map(b => `
-        <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm flex flex-col justify-between gap-3">
+        <div class="border border-slate-200 rounded-xl p-4 bg-white shadow-sm flex flex-col justify-between gap-3">
           <div>
-            <span class="text-[10px] font-bold uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${b.type}</span>
-            <p class="font-bold text-sm text-gray-900 mt-1">${b.name} ✓</p>
-            <p class="text-xs text-gray-600">${b.category} • 📍 ${b.city}</p>
-            <p class="text-[11px] text-gray-500 mt-1">📦 ${(b.offerings || []).length} Products/Services listed</p>
+            <span class="text-[10px] font-bold uppercase text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${b.type}</span>
+            <p class="font-bold text-sm text-slate-900 mt-1">${b.name} ✓</p>
+            <p class="text-xs text-slate-600">${b.category} • 📍 ${b.city}</p>
+            <p class="text-[11px] text-slate-500 mt-1">📦 ${(b.offerings || []).length} Products/Services listed</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="openDetailModal('${b.phone}')" class="flex-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold py-1.5 rounded-lg">View Details</button>
-            <a href="tel:${b.phone}" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Call</a>
+            <button onclick="openDetailModal('${b.phone}')" class="flex-1 bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold py-1.5 rounded-lg">View Details</button>
+            <a href="tel:${b.phone}" class="bg-slate-900 text-amber-400 text-xs font-bold px-3 py-1.5 rounded-lg">Call</a>
           </div>
         </div>
       `).join('');
@@ -591,14 +737,14 @@
 
       const off = b.offerings || [];
       document.getElementById('modal-offerings').innerHTML = off.length === 0
-        ? `<p class="text-xs text-gray-500">No products or services added yet.</p>`
+        ? `<p class="text-xs text-slate-500">No products or services added yet.</p>`
         : off.map(item => `
-            <div class="border border-gray-200 rounded-xl p-2.5 bg-gray-50 text-xs flex justify-between gap-2">
+            <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50 text-xs flex justify-between gap-2">
               <div>
-                <p class="font-bold text-gray-900">${item.name}</p>
-                ${item.contact ? `<p class="text-gray-600">Service No: ${item.contact}</p>` : ''}
+                <p class="font-bold text-slate-900">${item.name}</p>
+                ${item.contact ? `<p class="text-slate-600">Service No: ${item.contact}</p>` : ''}
               </div>
-              <span class="font-semibold text-emerald-800 whitespace-nowrap">${item.price || 'Price on Request'}</span>
+              <span class="font-semibold text-indigo-800 whitespace-nowrap">${item.price || 'Price on Request'}</span>
             </div>`).join('');
 
       document.getElementById('detail-modal').classList.remove('hidden');
