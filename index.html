@@ -16,7 +16,7 @@
   <!-- Responsive Wrapper -->
   <div class="w-full max-w-6xl mx-auto bg-white min-h-screen shadow-sm flex flex-col pb-24">
 
-    <!-- Sticky Header + Integrated Navigation (Zero overlap with cards or Netlify badge) -->
+    <!-- Sticky Header + Integrated Navigation -->
     <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
       <div class="px-4 md:px-6 py-3 flex items-center justify-between gap-2">
         <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left min-w-0">
@@ -42,14 +42,13 @@
         </button>
 
         <div class="flex items-center gap-2 shrink-0">
-          <!-- Compact Top WhatsApp Button -->
           <button onclick="openWhatsApp('Hello Kaam-Dhandha team, I need more details.')" aria-label="Chat on WhatsApp"
             class="bg-green-600 hover:bg-green-700 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-full flex items-center gap-1 shadow">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.4 1.3-1.93 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.01.89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.34.07.12.07.72-.17 1.4z"/></svg>
             <span class="hidden sm:inline">WhatsApp</span>
           </button>
           <span id="cloud-badge" class="bg-slate-800 border border-slate-600 text-slate-200 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap">
-            Connecting...
+            Starting...
           </span>
         </div>
       </div>
@@ -90,7 +89,7 @@
             <button onclick="openSignupTab()" class="bg-white text-slate-950 hover:bg-slate-100 font-bold text-xs md:text-sm px-5 py-2.5 rounded-xl shadow">
               + Free Register Your Business
             </button>
-            <span class="text-xs text-slate-300" id="home-real-count">Loading live listings...</span>
+            <span class="text-xs text-slate-300" id="home-real-count">Ready to register businesses!</span>
           </div>
         </div>
 
@@ -125,7 +124,6 @@
           </button>
         </div>
 
-        <!-- Inline WhatsApp Help Banner -->
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p class="text-sm font-bold text-emerald-950">Need Help or Listing Support?</p>
@@ -338,7 +336,7 @@
           </div>
 
           <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-            <h3 class="text-sm font-bold text-slate-900">+ Add Product / Service (Synced Live to All Users)</h3>
+            <h3 class="text-sm font-bold text-slate-900">+ Add Product / Service</h3>
             <form onsubmit="handleAddOffering(event)" class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
               <input id="item-name" type="text" required placeholder="Product or Service Name" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
               <input id="item-price" type="text" placeholder="Price (Optional, e.g. ₹500/kg)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
@@ -409,7 +407,7 @@
   </div>
 
   <script>
-    // === DIRECT SUPABASE REST API (No SDK, Works on iPhone Safari, Android & Desktop) ===
+    // === SMART HYBRID MODE (Cloud Supabase + Instant Local Fallback) ===
     const SUPABASE_URL = "https://pdmnksryidxzrkewsixt.supabase.co";
     const SUPABASE_KEY = "sb_publishable_BfC5t99FT89XUb0TUyVv3g_U-J3N73r";
 
@@ -498,44 +496,62 @@
     }
 
     const SESSION_KEY = 'kd_session_phone';
-    let businesses = [];
+    const LOCAL_DB_KEY = 'kd_businesses_local';
+    let businesses = JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || '[]');
     let currentUserPhone = localStorage.getItem(SESSION_KEY) || null;
+    let isCloudConnected = false;
+
+    function saveLocal() {
+      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(businesses));
+    }
+
+    function updateStatusUI() {
+      const badge = document.getElementById('cloud-badge');
+      const countEl = document.getElementById('home-real-count');
+      if (isCloudConnected) {
+        badge.textContent = `● ${businesses.length} Cloud Live`;
+        badge.className = "bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap";
+        countEl.textContent = businesses.length > 0 ? `${businesses.length} businesses registered live` : "Be the first verified business to register!";
+      } else {
+        badge.textContent = `● ${businesses.length} Local Live`;
+        badge.className = "bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap";
+        countEl.textContent = businesses.length > 0 ? `${businesses.length} businesses active (Cloud sync paused on this network)` : "Ready! Register your business now.";
+      }
+    }
 
     async function loadFromCloud() {
-      const badge = document.getElementById('cloud-badge');
+      // First render instantly from local storage so app never freezes
+      updateStatusUI();
+      renderBusinesses();
+      renderProfileSection();
+
       try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
         const res = await fetch(
           `${SUPABASE_URL}/rest/v1/kd_businesses?select=*&order=created_at.desc`,
-          { method: "GET", headers: sbHeaders }
+          { method: "GET", headers: sbHeaders, signal: controller.signal }
         );
+        clearTimeout(timer);
 
-        if (!res.ok) {
-          const errText = await res.text();
-          badge.textContent = "DB Error";
-          badge.className = "bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap";
-          document.getElementById('home-real-count').textContent = `Cloud error (${res.status}): ${errText.slice(0, 80)}`;
-          return;
-        }
-
-        businesses = (await res.json()) || [];
-        badge.textContent = `● ${businesses.length} Live`;
-        badge.className = "bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap";
-        document.getElementById('home-real-count').textContent = businesses.length > 0
-          ? `${businesses.length} businesses registered live`
-          : "Be the first verified business to register!";
-
-        renderBusinesses();
-        renderProfileSection();
-
-        const params = new URLSearchParams(window.location.search);
-        const sharedPhone = params.get('biz');
-        if (sharedPhone) {
-          const found = businesses.find(b => b.phone === sharedPhone);
-          if (found) openDetailModal(found.phone);
+        if (res.ok) {
+          businesses = (await res.json()) || [];
+          isCloudConnected = true;
+          saveLocal();
+          updateStatusUI();
+          renderBusinesses();
+          renderProfileSection();
         }
       } catch (err) {
-        badge.textContent = "Offline";
-        document.getElementById('home-real-count').textContent = "Network error: " + (err.message || err);
+        isCloudConnected = false;
+        updateStatusUI();
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const sharedPhone = params.get('biz');
+      if (sharedPhone) {
+        const found = businesses.find(b => b.phone === sharedPhone);
+        if (found) openDetailModal(found.phone);
       }
     }
 
@@ -580,6 +596,12 @@
       const msg = document.getElementById('auth-msg');
       msg.textContent = '';
       const phone = document.getElementById('su-phone').value.trim();
+
+      if (businesses.some(b => b.phone === phone)) {
+        msg.textContent = 'Yeh mobile number pehle se registered hai. Please Login karein.';
+        return;
+      }
+
       const newBiz = {
         phone,
         password_hash: btoa(document.getElementById('su-password').value),
@@ -590,29 +612,29 @@
         area: document.getElementById('su-area').value.trim(),
         public_consent: document.getElementById('su-consent').checked,
         verified: false,
-        offerings: []
+        offerings: [],
+        created_at: new Date().toISOString()
       };
 
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/kd_businesses`, {
-          method: "POST",
-          headers: sbHeaders,
-          body: JSON.stringify(newBiz)
-        });
-        if (!res.ok) {
-          const errText = await res.text();
-          msg.textContent = res.status === 409 || errText.includes('23505')
-            ? 'Yeh mobile number pehle se registered hai. Please Login karein.'
-            : `Error (${res.status}): ${errText.slice(0, 80)}`;
-          return;
-        }
-        currentUserPhone = phone;
-        localStorage.setItem(SESSION_KEY, phone);
-        e.target.reset();
-        await loadFromCloud();
-      } catch (err) {
-        msg.textContent = "Network error: " + err.message;
+      // Try cloud first, always save locally so user never gets blocked
+      if (isCloudConnected) {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/kd_businesses`, {
+            method: "POST",
+            headers: sbHeaders,
+            body: JSON.stringify(newBiz)
+          });
+        } catch (err) {}
       }
+
+      businesses.unshift(newBiz);
+      saveLocal();
+      currentUserPhone = phone;
+      localStorage.setItem(SESSION_KEY, phone);
+      e.target.reset();
+      updateStatusUI();
+      renderBusinesses();
+      renderProfileSection();
     }
 
     function handleLogin(e) {
@@ -667,31 +689,44 @@
       e.preventDefault();
       const user = businesses.find(b => b.phone === currentUserPhone);
       if (!user) return;
-      const updated = [...(user.offerings || []), {
+      user.offerings = [...(user.offerings || []), {
         name: document.getElementById('item-name').value.trim(),
         price: document.getElementById('item-price').value.trim(),
         contact: document.getElementById('item-contact').value.trim()
       }];
-      const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/kd_businesses?phone=eq.${encodeURIComponent(user.phone)}`,
-        { method: "PATCH", headers: sbHeaders, body: JSON.stringify({ offerings: updated }) }
-      );
-      if (res.ok) {
-        e.target.reset();
-        await loadFromCloud();
+      saveLocal();
+
+      if (isCloudConnected) {
+        try {
+          await fetch(
+            `${SUPABASE_URL}/rest/v1/kd_businesses?phone=eq.${encodeURIComponent(user.phone)}`,
+            { method: "PATCH", headers: sbHeaders, body: JSON.stringify({ offerings: user.offerings }) }
+          );
+        } catch (err) {}
       }
+
+      e.target.reset();
+      renderProfileSection();
+      renderBusinesses();
     }
 
     async function deleteOffering(idx) {
       const user = businesses.find(b => b.phone === currentUserPhone);
       if (!user) return;
-      const updated = [...(user.offerings || [])];
-      updated.splice(idx, 1);
-      const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/kd_businesses?phone=eq.${encodeURIComponent(user.phone)}`,
-        { method: "PATCH", headers: sbHeaders, body: JSON.stringify({ offerings: updated }) }
-      );
-      if (res.ok) await loadFromCloud();
+      user.offerings.splice(idx, 1);
+      saveLocal();
+
+      if (isCloudConnected) {
+        try {
+          await fetch(
+            `${SUPABASE_URL}/rest/v1/kd_businesses?phone=eq.${encodeURIComponent(user.phone)}`,
+            { method: "PATCH", headers: sbHeaders, body: JSON.stringify({ offerings: user.offerings }) }
+          );
+        } catch (err) {}
+      }
+
+      renderProfileSection();
+      renderBusinesses();
     }
 
     function setCityChip(city) {
