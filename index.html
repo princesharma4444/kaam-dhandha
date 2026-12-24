@@ -3,863 +3,414 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaam-Dhandha — Har Dhandhe Ka Ecosystem | All India B2B Directory, Services & Jobs</title>
+  <title>Kaam-Dhandha — Har Dhandhe Ka Ecosystem</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { background: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; color: #0f172a; }
-    .hide-scroll::-webkit-scrollbar { display: none; }
-    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- Responsive Wrapper -->
-  <div class="w-full max-w-6xl mx-auto bg-white min-h-screen shadow-sm flex flex-col pb-24">
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-800 text-white flex items-center justify-center font-extrabold text-lg shadow">
+          K
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-slate-900 text-base tracking-tight">Kaam-Dhandha</div>
+          <div class="text-[11px] font-medium text-slate-500">Har Dhandhe Ka Ecosystem</div>
+        </div>
+      </div>
 
-    <!-- Sticky Header + Integrated Navigation -->
-    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
-      <div class="px-4 md:px-6 py-3 flex items-center justify-between gap-2">
-        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-white p-0.5 shadow-sm flex items-center justify-center overflow-hidden shrink-0 border border-amber-400/50">
-            <img src="logo.png" alt="Kaam-Dhandha Logo" class="w-full h-full object-contain rounded-lg"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="hidden w-full h-full rounded-lg bg-slate-900 items-center justify-center">
-              <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 6C12.268 6 6 12.268 6 20C6 27.732 12.268 34 20 34" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 3"/>
-                <path d="M18 12V28M18 20L27 12M21 17.5L28 28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M25 12H30V17" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
-          <div class="truncate">
-            <h1 class="text-base md:text-xl font-extrabold tracking-tight leading-tight text-white">
-              Kaam<span class="text-amber-400">-Dhandha</span>
-            </h1>
-            <p class="text-[10px] md:text-[11px] text-amber-300 font-semibold tracking-wide leading-tight truncate">
-              Har Dhandhe Ka Ecosystem
-            </p>
-          </div>
+      <!-- Status Badge & Quick Button -->
+      <div class="flex items-center gap-2">
+        <span id="connStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          Local Live
+        </span>
+        <button onclick="switchTab('mybiz')" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
+          My Biz
         </button>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="openWhatsApp('Hello Kaam-Dhandha team, I need more details.')" aria-label="Chat on WhatsApp"
-            class="bg-green-600 hover:bg-green-700 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-full flex items-center gap-1 shadow">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.4 1.3-1.93 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.01.89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.34.07.12.07.72-.17 1.4z"/></svg>
-            <span class="hidden sm:inline">WhatsApp</span>
-          </button>
-          <span id="cloud-badge" class="bg-slate-800 border border-slate-600 text-slate-200 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap">
-            Starting...
-          </span>
-        </div>
-      </div>
-
-      <!-- Clean Top Navigation Strip -->
-      <nav class="flex items-center gap-1 px-3 pb-2.5 overflow-x-auto hide-scroll">
-        <button onclick="switchTab('home')" class="nav-btn flex-1 min-w-[60px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 whitespace-nowrap" data-tab="home">Home</button>
-        <button onclick="switchTab('directory')" class="nav-btn flex-1 min-w-[70px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap" data-tab="directory">Directory</button>
-        <button onclick="switchTab('services')" class="nav-btn flex-1 min-w-[66px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap" data-tab="services">Services</button>
-        <button onclick="switchTab('jobs')" class="nav-btn flex-1 min-w-[60px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap" data-tab="jobs">Jobs</button>
-        <button onclick="switchTab('profile')" class="nav-btn flex-1 min-w-[64px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap" data-tab="profile">My Biz</button>
-      </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 p-4 md:p-6 space-y-5">
-
-      <!-- TAB 1: HOME -->
-      <section id="tab-home" class="tab-content space-y-5">
-        <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white rounded-2xl p-5 md:p-7 shadow-md space-y-4 border border-slate-800">
-          <div class="max-w-2xl space-y-1.5">
-            <span class="inline-block bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-              Kaam-Dhandha • First 500 Businesses FREE (₹0)
-            </span>
-            <h2 class="text-xl md:text-3xl font-extrabold leading-tight">India's Direct B2B Directory, Services & Rozgar Hub</h2>
-            <p class="text-xs md:text-sm text-slate-300">Search manufacturers, suppliers, raw materials, CA/Legal, loans, or hire staff across India.</p>
-          </div>
-
-          <form onsubmit="handleHomeSearch(event)" class="flex flex-col sm:flex-row gap-2 max-w-2xl">
-            <input id="home-search-input" type="text" placeholder="Search product, service, company or city..."
-              class="flex-1 rounded-xl px-4 py-3 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl whitespace-nowrap">
-              Search
-            </button>
-          </form>
-
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button onclick="openSignupTab()" class="bg-white text-slate-950 hover:bg-slate-100 font-bold text-xs md:text-sm px-5 py-2.5 rounded-xl shadow">
-              + Free Register Your Business
-            </button>
-            <span class="text-xs text-slate-300" id="home-real-count">Ready to register businesses!</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-          <button onclick="switchTab('directory')" class="p-4 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl text-left transition">
-            <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center mb-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
-            </div>
-            <p class="font-bold text-sm md:text-base text-slate-900">All-India Directory</p>
-            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">Search items, services & area</p>
-          </button>
-          <button onclick="switchTab('services')" class="p-4 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl text-left transition">
-            <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center mb-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            </div>
-            <p class="font-bold text-sm md:text-base text-slate-900">CA & Legal Desk</p>
-            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">GST, Returns & Accounting</p>
-          </button>
-          <button onclick="switchTab('services')" class="p-4 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl text-left transition">
-            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center mb-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
-            <p class="font-bold text-sm md:text-base text-slate-900">Insurance & Loan</p>
-            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">Via authorised partners</p>
-          </button>
-          <button onclick="switchTab('jobs')" class="p-4 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl text-left transition">
-            <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
-            <p class="font-bold text-sm md:text-base text-slate-900">Jobs, WFH & Staff</p>
-            <p class="text-[11px] md:text-xs text-slate-600 mt-0.5">Part-Time, Full-Time, Freelancer</p>
-          </button>
-        </div>
-
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <p class="text-sm font-bold text-emerald-950">Need Help or Listing Support?</p>
-            <p class="text-xs text-emerald-800">Seedhe hamari team se WhatsApp par baat karein.</p>
-          </div>
-          <button onclick="openWhatsApp('Hello Kaam-Dhandha team, I need more details.')"
-            class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shrink-0">
-            Chat on WhatsApp
-          </button>
-        </div>
-      </section>
-
-      <!-- TAB 2: DIRECTORY -->
-      <section id="tab-directory" class="tab-content hidden space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base md:text-lg font-bold text-slate-900">All-India Business Directory</h2>
-          <span class="text-xs font-semibold text-indigo-700" id="result-count"></span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          <input id="filter-search" oninput="renderBusinesses()" type="text"
-            placeholder="Search item, service, area or company..."
-            class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <select id="filter-category" onchange="renderBusinesses()" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white font-medium"></select>
-          <select id="filter-city" onchange="renderBusinesses()" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white font-medium"></select>
-        </div>
-
-        <div class="flex gap-2 overflow-x-auto hide-scroll pb-1">
-          <button onclick="setCityChip('All')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-900 text-white whitespace-nowrap">All India</button>
-          <button onclick="setCityChip('Delhi')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">Delhi</button>
-          <button onclick="setCityChip('Greater Noida')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">Greater Noida</button>
-          <button onclick="setCityChip('Noida')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">Noida</button>
-          <button onclick="setCityChip('Mumbai')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">Mumbai</button>
-          <button onclick="setCityChip('Ahmedabad')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">Ahmedabad</button>
-          <button onclick="setCityChip('Bengaluru')" class="city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">Bengaluru</button>
-        </div>
-
-        <div id="business-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      </section>
-
-      <!-- TAB 3: SERVICES -->
-      <section id="tab-services" class="tab-content hidden space-y-4">
-        <h2 class="text-base md:text-lg font-bold text-slate-900">Verified Business Services</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="p-4 border rounded-2xl bg-amber-50/70 border-amber-200 flex flex-col justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-900">CA, Legal & Compliance Desk</h3>
-              <p class="text-xs text-slate-600 mt-1">GST Registration & Returns, MSME, FSSAI, ITR, Audits & Part-Time Accountants.</p>
-            </div>
-            <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe CA / Legal / GST Compliance service chahiye.')" class="w-fit bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl">
-              Request Callback →
-            </button>
-          </div>
-          <div class="p-4 border rounded-2xl bg-emerald-50/70 border-emerald-200 flex flex-col justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-900">Transit & Commercial Insurance</h3>
-              <p class="text-xs text-slate-600 mt-1">Cargo transit, factory/godown fire, and commercial vehicle policies.</p>
-              <p class="text-[10px] text-emerald-900 font-semibold mt-1">Authorised Partner: Inquiry routed to IRDAI-licensed insurance partners.</p>
-            </div>
-            <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe Transit / Commercial Insurance quote chahiye.')" class="w-fit bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl">
-              Get Insurance Quote →
-            </button>
-          </div>
-          <div class="p-4 border rounded-2xl bg-blue-50/70 border-blue-200 flex flex-col justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-900">Business Loans & Current Account</h3>
-              <p class="text-xs text-slate-600 mt-1">MSME Loans, Machinery Finance, and Working Capital (CC/OD).</p>
-              <p class="text-[10px] text-blue-900 font-semibold mt-1">Authorised Partner: Facilitated through verified Bank / NBFC DSAs.</p>
-            </div>
-            <button onclick="openWhatsApp('Hello Kaam-Dhandha, mujhe Business Loan / CC-OD limit ki jankari chahiye.')" class="w-fit bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
-              Apply for Loan →
-            </button>
-          </div>
-          <div class="p-4 border rounded-2xl bg-indigo-50/70 border-indigo-200 flex flex-col justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-900">Prisud.Ai Software & Studio</h3>
-              <p class="text-xs text-slate-600 mt-1">Billing, Stock & Staff Web Apps & AI Product Photoshoots / Promo Videos.</p>
-            </div>
-            <button onclick="openWhatsApp('Hello Prisud.Ai, mujhe business software / AI video demo dekhna hai.')" class="w-fit bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
-              Book Free Demo →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: JOBS, WFH & FREELANCER -->
-      <section id="tab-jobs" class="tab-content hidden space-y-4">
-        <h2 class="text-base md:text-lg font-bold text-slate-900">Rozgar, Staff, WFH & Freelancers</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 border rounded-2xl bg-indigo-50/70 border-indigo-200 space-y-3">
-            <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-900">Employers: Find Candidate / Hire Staff</h3>
-              <p class="text-xs text-slate-600 mt-0.5">Part-Time Accountant, Manager, Sales Staff, Karigar, WFH & Interns.</p>
-            </div>
-            <form onsubmit="submitJobRequest(event, 'Hire Staff')" class="space-y-2.5">
-              <input id="hire-biz" type="text" required placeholder="Company / Shop Name" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white" />
-              <select id="hire-type" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white font-medium">
-                <option value="Full-Time">Job Type: Full-Time</option>
-                <option value="Part-Time">Job Type: Part-Time</option>
-                <option value="Work From Home (WFH)">Job Type: Work From Home (WFH)</option>
-                <option value="Freelancer">Job Type: Freelancer</option>
-                <option value="Internship">Job Type: Internship</option>
-              </select>
-              <input id="hire-role" type="text" required placeholder="Role (e.g. Accountant, Manager, Tally, Helper)" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white" />
-              <input id="hire-city" type="text" required placeholder="City / Location & Budget/Salary" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs bg-white" />
-              <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs py-2.5 rounded-xl">Find Candidate (WhatsApp)</button>
-            </form>
-          </div>
-
-          <div class="p-4 border rounded-2xl bg-slate-50 border-slate-200 space-y-3">
-            <div>
-              <h3 class="font-bold text-sm md:text-base text-slate-900">Candidates: Apply for Job</h3>
-              <p class="text-xs text-slate-600 mt-0.5">Choose your preferred work type and share details.</p>
-            </div>
-            <form onsubmit="submitJobRequest(event, 'Apply Job')" class="space-y-2.5">
-              <input id="cand-name" type="text" required placeholder="Your Full Name" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
-              <select id="cand-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white font-medium">
-                <option value="Full-Time">Preferred: Full-Time</option>
-                <option value="Part-Time">Preferred: Part-Time</option>
-                <option value="Work From Home (WFH)">Preferred: Work From Home (WFH)</option>
-                <option value="Freelancer">Preferred: Freelancer</option>
-                <option value="Internship">Preferred: Internship</option>
-              </select>
-              <input id="cand-role" type="text" required placeholder="Work / Skill (e.g. Accountant, Manager, Sales, Tally)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
-              <input id="cand-city" type="text" required placeholder="Preferred City / Remote" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
-              <button type="submit" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs py-2.5 rounded-xl">Apply Now (WhatsApp)</button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: INDIVIDUAL LOGIN & MY BUSINESS DASHBOARD -->
-      <section id="tab-profile" class="tab-content hidden space-y-4">
-        <div id="auth-view" class="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
-            <button id="btn-show-login" onclick="toggleAuthMode('login')" class="flex-1 py-2 rounded-lg bg-white shadow-sm text-slate-900">Login</button>
-            <button id="btn-show-signup" onclick="toggleAuthMode('signup')" class="flex-1 py-2 rounded-lg text-slate-600">New Business Sign Up</button>
-          </div>
-
-          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Registered Mobile Number</label>
-              <input id="login-phone" type="tel" required placeholder="e.g. 9876543210" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-              <input id="login-password" type="password" required placeholder="Enter password" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm py-2.5 rounded-xl">Login to My Business</button>
-          </form>
-
-          <form id="signup-form" onsubmit="handleSignup(event)" class="hidden space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Account Type</label>
-              <select id="su-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
-                <option value="Company / Manufacturer">Company / Manufacturer</option>
-                <option value="Business / Trader">Business / Trader / Wholesaler</option>
-                <option value="Service Provider">Service Provider (CA / Legal / Loan / Other)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Business / Company Name</label>
-              <input id="su-name" type="text" required placeholder="e.g. ABC Enterprises" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
-              <select id="su-category" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white"></select>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">City</label>
-                <select id="su-city" required class="w-full border border-slate-300 rounded-xl px-2 py-2 text-xs bg-white"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Area / Industrial Zone</label>
-                <input id="su-area" type="text" placeholder="e.g. Bilaspur, Site-4" class="w-full border border-slate-300 rounded-xl px-2 py-2 text-xs bg-white" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (Login ID & Public Contact)</label>
-              <input id="su-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Create Password (Strong)</label>
-              <input id="su-password" type="password" required minlength="8" placeholder="Min 8 characters (letters + numbers)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <label class="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer">
-              <input id="su-consent" type="checkbox" required class="mt-0.5 rounded border-slate-300" />
-              <span>Main apna mobile number aur business details public directory me dikhane ke liye sahmat hoon.</span>
-            </label>
-            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm py-2.5 rounded-xl">Create Free Founder Account (₹0)</button>
-          </form>
-
-          <p id="auth-msg" class="text-xs text-center font-semibold text-red-600"></p>
-        </div>
-
-        <!-- LOGGED-IN DASHBOARD -->
-        <div id="dashboard-view" class="hidden space-y-4">
-          <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full" id="dash-type">Business</span>
-              <h2 class="text-lg font-bold mt-1" id="dash-name">My Business</h2>
-              <p class="text-xs text-slate-300" id="dash-meta">Category • City • Contact</p>
-              <p class="text-[11px] text-amber-300 mt-1" id="dash-verify-note"></p>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="shareCurrentBusiness()" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl">Share on WhatsApp</button>
-              <button onclick="handleLogout()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-4 py-2 rounded-xl">Logout</button>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-            <h3 class="text-sm font-bold text-slate-900">+ Add Product / Service</h3>
-            <form onsubmit="handleAddOffering(event)" class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
-              <input id="item-name" type="text" required placeholder="Product or Service Name" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
-              <input id="item-price" type="text" placeholder="Price (Optional, e.g. ₹500/kg)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
-              <input id="item-contact" type="tel" placeholder="Service Number (Optional)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
-              <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs px-4 py-2 rounded-xl">Add Item</button>
-            </form>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
-            <h3 class="text-sm font-bold text-slate-900">My Products & Services</h3>
-            <div id="my-offerings-list" class="space-y-2"></div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Trust & Legal Footer -->
-    <footer class="border-t border-slate-200 bg-slate-50 px-4 md:px-6 py-4 text-center space-y-2 mt-auto">
-      <div class="flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-600">
-        <button onclick="openInfoModal('about')" class="hover:text-indigo-700">About Us</button>
-        <button onclick="openInfoModal('privacy')" class="hover:text-indigo-700">Privacy Policy</button>
-        <button onclick="openInfoModal('terms')" class="hover:text-indigo-700">Terms of Use</button>
-        <button onclick="openInfoModal('contact')" class="hover:text-indigo-700">Contact</button>
-      </div>
-      <p class="text-[11px] text-slate-500">© 2026 Kaam-Dhandha — Har Dhandhe Ka Ecosystem. All rights reserved.</p>
-    </footer>
-
-    <!-- Business Details Modal -->
-    <div id="detail-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-5 space-y-4 shadow-xl">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="modal-type" class="text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full"></span>
-              <span id="modal-verified" class="hidden text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Verified</span>
-            </div>
-            <h3 id="modal-name" class="text-lg font-bold text-slate-900 mt-1"></h3>
-            <p id="modal-meta" class="text-xs text-slate-600"></p>
-          </div>
-          <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
-        </div>
-        <div class="border-t pt-3 space-y-2">
-          <h4 class="text-xs font-bold uppercase text-slate-500 tracking-wide">Products / Services & Pricing</h4>
-          <div id="modal-offerings" class="space-y-2"></div>
-        </div>
-        <div class="border-t pt-3 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-semibold text-slate-700" id="modal-phone-text"></span>
-          <div class="flex gap-2">
-            <button id="modal-share-btn" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl">Share on WhatsApp</button>
-            <a id="modal-call-btn" href="#" class="bg-slate-900 text-amber-400 text-xs font-bold px-4 py-2 rounded-xl">Call Now</a>
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- Legal / Info Modal -->
-    <div id="info-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-lg w-full max-h-[80vh] overflow-y-auto p-5 space-y-3 shadow-xl">
-        <div class="flex items-center justify-between">
-          <h3 id="info-title" class="text-base font-bold text-slate-900"></h3>
-          <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
-        </div>
-        <div id="info-body" class="text-xs text-slate-600 space-y-2 leading-relaxed"></div>
-      </div>
-    </div>
+    <!-- Clean Integrated Nav Strip -->
+    <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap">Home</button>
+      <button onclick="switchTab('directory')" id="nav-directory" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Directory</button>
+      <button onclick="switchTab('services')" id="nav-services" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">CA & Legal</button>
+      <button onclick="switchTab('finance')" id="nav-finance" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Loan & Insurance</button>
+      <button onclick="switchTab('jobs')" id="nav-jobs" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Jobs</button>
+      <button onclick="switchTab('mybiz')" id="nav-mybiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">My Biz</button>
+    </nav>
+  </header>
 
-  </div>
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-section space-y-6">
+      <!-- Hero -->
+      <div class="rounded-2xl bg-gradient-to-br from-blue-800 via-blue-700 to-indigo-900 text-white p-6 shadow-md">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/90 text-[11px] font-bold uppercase tracking-wide mb-3">
+          Free for First 5,000 Businesses
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Apna Dhandha Online Layein — All-India B2B & Services Network
+        </h1>
+        <p class="text-blue-100 text-sm mt-2 max-w-2xl">
+          Manufacturers, wholesalers, retailers, CA/Legal experts, aur job seekers ko ek hi bharosemand platform par jodein.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <button onclick="switchTab('mybiz')" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow transition">
+            + List Your Business Free
+          </button>
+          <button onclick="switchTab('directory')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm backdrop-blur transition">
+            Explore Directory
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Colour-Coded Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="switchTab('directory')" class="cursor-pointer rounded-2xl bg-white border border-blue-100 p-4 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg mb-3">🏭</div>
+          <h3 class="font-bold text-slate-900">All-India Directory</h3>
+          <p class="text-xs text-slate-500 mt-1">Verified suppliers, dealers & B2B manufacturers.</p>
+        </div>
+        <div onclick="switchTab('services')" class="cursor-pointer rounded-2xl bg-white border border-emerald-100 p-4 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">⚖️</div>
+          <h3 class="font-bold text-slate-900">CA & Legal</h3>
+          <p class="text-xs text-slate-500 mt-1">GST, trademark, company registration & audits.</p>
+        </div>
+        <div onclick="switchTab('finance')" class="cursor-pointer rounded-2xl bg-white border border-amber-100 p-4 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3">💼</div>
+          <h3 class="font-bold text-slate-900">Insurance & Loan</h3>
+          <p class="text-xs text-slate-500 mt-1">Business loans, machinery finance & commercial cover.</p>
+        </div>
+        <div onclick="switchTab('jobs')" class="cursor-pointer rounded-2xl bg-white border border-purple-100 p-4 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg mb-3">👥</div>
+          <h3 class="font-bold text-slate-900">Jobs & Staff</h3>
+          <p class="text-xs text-slate-500 mt-1">Skilled workers, sales staff & factory operators.</p>
+        </div>
+      </div>
+
+      <!-- Recent Live Listings Preview -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-slate-900">Recent Businesses</h2>
+          <button onclick="switchTab('directory')" class="text-xs font-semibold text-blue-700 hover:underline">View All →</button>
+        </div>
+        <div id="homeRecentList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <p class="text-slate-400 text-xs">Loading listings...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTORY TAB -->
+    <section id="tab-directory" class="tab-section hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">All-India Business Directory</h2>
+          <p class="text-xs text-slate-500">Live records synced from Supabase Cloud (with instant local fallback).</p>
+        </div>
+        <div class="flex gap-2">
+          <input id="searchInput" type="text" oninput="renderDirectory()" placeholder="Search business or category..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <button onclick="fetchBusinesses()" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold whitespace-nowrap">↻ Refresh</button>
+        </div>
+      </div>
+      <div id="directoryList" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- CA & LEGAL TAB -->
+    <section id="tab-services" class="tab-section hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">CA, GST & Legal Services</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900">GST Registration & Monthly Filing</h3>
+          <p class="text-xs text-slate-500 mt-1">New GST number, GSTR-1/3B filing, aur notice support.</p>
+          <button onclick="switchTab('mybiz')" class="mt-3 text-xs font-bold text-blue-700 hover:underline">Register as Service Provider →</button>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900">Trademark & ISO Certification</h3>
+          <p class="text-xs text-slate-500 mt-1">Brand name protection, MSME/Udyam, aur ISO compliance.</p>
+          <button onclick="switchTab('mybiz')" class="mt-3 text-xs font-bold text-blue-700 hover:underline">Register as Service Provider →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOAN & INSURANCE TAB -->
+    <section id="tab-finance" class="tab-section hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">Business Loan & Commercial Insurance</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900">Working Capital & Machinery Loan</h3>
+          <p class="text-xs text-slate-500 mt-1">MSME loans, OD/CC limits, aur fast business finance.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900">Factory, Stock & Transit Insurance</h3>
+          <p class="text-xs text-slate-500 mt-1">Fire, burglary, aur commercial vehicle protection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOBS TAB -->
+    <section id="tab-jobs" class="tab-section hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">Jobs & Hiring Board</h2>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-sm text-slate-600">Apni factory ya shop ke liye staff dhoondhne ke liye <strong>My Biz</strong> me register karein.</p>
+      </div>
+    </section>
+
+    <!-- MY BIZ (SIGNUP / LOGIN / REGISTER) TAB -->
+    <section id="tab-mybiz" class="tab-section hidden space-y-4 max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900">New Business Sign Up</h2>
+        <p class="text-xs text-slate-500 mt-1">Aapka business turant directory me live hoga aur Supabase Cloud par sync hoga.</p>
+
+        <form id="bizForm" onsubmit="handleBizSubmit(event)" class="mt-4 space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Business Name *</label>
+            <input id="bizName" type="text" required placeholder="e.g. Novagrip Polychem India Pvt Ltd" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Business Type *</label>
+              <select id="bizType" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="Manufacturer">Manufacturer</option>
+                <option value="Wholesaler">Wholesaler</option>
+                <option value="Retailer">Retailer</option>
+                <option value="Service Provider">Service Provider</option>
+                <option value="CA / Legal">CA / Legal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+              <input id="bizCategory" type="text" required placeholder="e.g. Adhesives, Textiles, IT" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+              <input id="bizPhone" type="tel" required minlength="10" placeholder="10-digit mobile number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Password (Min 8 chars) *</label>
+              <input id="bizPassword" type="password" required minlength="8" placeholder="Minimum 8 characters" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+
+          <button id="submitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm shadow transition">
+            Register Business Free
+          </button>
+          <p id="formMsg" class="text-xs font-semibold text-center mt-2"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    © 2026 Kaam-Dhandha — Har Dhandhe Ka Ecosystem
+  </footer>
 
   <script>
-    // === SMART HYBRID MODE (Cloud Supabase + Instant Local Fallback) ===
-    const SUPABASE_URL = "https://pdmnksryidxzrkewsixt.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_BfC5t99FT89XUb0TUyVv3g_U-J3N73r";
+    // ======================================================
+    // SUPABASE CONFIGURATION (Legacy Anon JWT Key)
+    // ======================================================
+    const SUPABASE_URL = "https://pdmnksryidxzrkewslxt.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkbW5rc3J5aWR4enJrZXdzbHh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMTY3MzUsImV4cCI6MjExMzY5MjczNX0.49UzSeoi6yT5C4vErKhm5peDQEtYL852OXEnCD8p2DU";
+    const TABLE_NAME = "kd_businesses";
+    const LOCAL_KEY = "kd_businesses_local_v1";
 
-    const sbHeaders = {
-      "apikey": SUPABASE_KEY,
-      "Authorization": "Bearer " + SUPABASE_KEY,
-      "Content-Type": "application/json",
-      "Prefer": "return=representation"
-    };
+    let allBusinesses = [];
+    let isCloudLive = false;
 
-    const MASTER_CATEGORIES = [
-      { group: "Industrial & Manufacturing", items: [
-        "Adhesive & Chemicals", "Solvent & Raw Materials", "Footwear & Leather",
-        "Furniture, Foam & Mattress", "Paint & Coatings", "Rubber & Polymer",
-        "Packaging, Box & Tin", "Hardware, Plywood & Tools", "Machinery & Spare Parts",
-        "Electrical & Electronics", "Steel, Metal & Fabrication", "Plastic & Moulding",
-        "Textiles, Garments & Fabric"
-      ]},
-      { group: "Trade, Food & Retail", items: [
-        "Wholesale & Distribution", "Food, Spices & FMCG", "Construction & Building Material",
-        "Auto Parts & Vehicles", "Medical, Pharma & Cosmetics", "Printing & Signage",
-        "Retail Shop & Showroom", "Salon, Beauty & Wellness"
-      ]},
-      { group: "Services & Professionals", items: [
-        "Transporter & Logistics", "CA, Tax & Legal Compliance", "Accounting & Part-Time Finance",
-        "Insurance & Business Loan", "IT, Software & Digital Marketing", "HR, Staffing & Recruitment",
-        "Real Estate & Property", "Repair, Maintenance & Local Services", "Other Business / Service"
-      ]}
-    ];
-
-    const MASTER_CITIES = [
-      { group: "Delhi NCR & UP", items: [
-        "Delhi", "Greater Noida", "Noida", "Ghaziabad", "Gurugram", "Faridabad",
-        "Moradabad", "Agra", "Meerut", "Kanpur", "Lucknow", "Varanasi",
-        "Bareilly", "Aligarh", "Saharanpur", "Prayagraj", "Mathura"
-      ]},
-      { group: "Haryana, Punjab & North", items: [
-        "Panipat", "Sonipat", "Karnal", "Rohtak", "Ambala", "Hisar",
-        "Chandigarh", "Ludhiana", "Jalandhar", "Amritsar", "Mohali",
-        "Haridwar", "Dehradun", "Rudrapur", "Baddi (HP)"
-      ]},
-      { group: "West & Central India", items: [
-        "Jaipur", "Jodhpur", "Udaipur", "Kota", "Ahmedabad", "Surat",
-        "Vadodara", "Rajkot", "Vapi", "Mumbai", "Navi Mumbai", "Thane",
-        "Pune", "Nagpur", "Nashik", "Indore", "Bhopal", "Raipur"
-      ]},
-      { group: "South & East India", items: [
-        "Bengaluru", "Hyderabad", "Chennai", "Coimbatore", "Kochi", "Madurai",
-        "Visakhapatnam", "Vijayawada", "Kolkata", "Howrah", "Patna", "Ranchi",
-        "Bhubaneswar", "Guwahati", "Other India City"
-      ]}
-    ];
-
-    function populateDropdowns() {
-      const catFilter = document.getElementById('filter-category');
-      const catSignup = document.getElementById('su-category');
-      const catHtml = MASTER_CATEGORIES.map(g =>
-        `<optgroup label="${g.group}">${g.items.map(i => `<option value="${i}">${i}</option>`).join('')}</optgroup>`
-      ).join('');
-      catFilter.innerHTML = `<option value="All">All Business Categories & Services</option>` + catHtml;
-      catSignup.innerHTML = catHtml;
-
-      const cityFilter = document.getElementById('filter-city');
-      const citySignup = document.getElementById('su-city');
-      const cityHtml = MASTER_CITIES.map(g =>
-        `<optgroup label="${g.group}">${g.items.map(i => `<option value="${i}">${i}</option>`).join('')}</optgroup>`
-      ).join('');
-      cityFilter.innerHTML = `<option value="All">All India (All Locations)</option>` + cityHtml;
-      citySignup.innerHTML = cityHtml;
+    function getHeaders() {
+      return {
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      };
     }
 
-    const WA_TOKEN = "OTE5MzEwMTc1MjUy";
-    function openWhatsApp(message) {
-      const target = atob(WA_TOKEN);
-      window.open(`https://wa.me/${target}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    function setConnectionStatus(live) {
+      isCloudLive = live;
+      const badge = document.getElementById("connStatus");
+      if (live) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Cloud Live`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Local Live`;
+      }
     }
 
-    function submitJobRequest(e, kind) {
+    function loadLocal() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocal(items) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
+    }
+
+    // Simple SHA-256 hash for password before storing
+    async function hashPassword(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Fetch businesses from Supabase REST API
+    async function fetchBusinesses() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&order=id.desc`, {
+          method: "GET",
+          headers: getHeaders()
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allBusinesses = Array.isArray(data) ? data : [];
+        saveLocal(allBusinesses);
+        setConnectionStatus(true);
+      } catch (err) {
+        console.warn("Supabase fetch fallback to local:", err.message);
+        allBusinesses = loadLocal();
+        setConnectionStatus(false);
+      }
+      renderHomeRecent();
+      renderDirectory();
+    }
+
+    function renderHomeRecent() {
+      const el = document.getElementById("homeRecentList");
+      if (!allBusinesses.length) {
+        el.innerHTML = `<p class="text-slate-400 text-xs col-span-full">Abhi koi business registered nahi hai. Pehla business add karein!</p>`;
+        return;
+      }
+      el.innerHTML = allBusinesses.slice(0, 4).map(b => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-900 truncate">${escapeHtml(b.name || "Unnamed")}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(b.type || "")} • ${escapeHtml(b.category || "")}</div>
+          <div class="text-xs font-semibold text-blue-700 mt-1">📞 ${escapeHtml(b.phone || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDirectory() {
+      const q = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+      const el = document.getElementById("directoryList");
+      const filtered = allBusinesses.filter(b =>
+        (b.name || "").toLowerCase().includes(q) ||
+        (b.category || "").toLowerCase().includes(q) ||
+        (b.type || "").toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        el.innerHTML = `<div class="col-span-full bg-white p-6 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Koi matching business nahi mila.</div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(b => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 mb-2">
+              ${escapeHtml(b.type || "Business")}
+            </span>
+            <h3 class="font-bold text-slate-900 text-base">${escapeHtml(b.name || "")}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Category: ${escapeHtml(b.category || "")}</p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-700">📞 ${escapeHtml(b.phone || "")}</span>
+            <a href="tel:${encodeURIComponent(b.phone || "")}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Call</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function handleBizSubmit(e) {
       e.preventDefault();
-      if (kind === 'Hire Staff') {
-        openWhatsApp(`Kaam-Dhandha Hire Request:\nCompany: ${document.getElementById('hire-biz').value}\nJob Type: ${document.getElementById('hire-type').value}\nRole: ${document.getElementById('hire-role').value}\nCity/Salary: ${document.getElementById('hire-city').value}`);
-      } else {
-        openWhatsApp(`Kaam-Dhandha Job Application:\nName: ${document.getElementById('cand-name').value}\nPreferred Job Type: ${document.getElementById('cand-type').value}\nSkill/Role: ${document.getElementById('cand-role').value}\nCity: ${document.getElementById('cand-city').value}`);
+      const btn = document.getElementById("submitBtn");
+      const msg = document.getElementById("formMsg");
+      const name = document.getElementById("bizName").value.trim();
+      const type = document.getElementById("bizType").value;
+      const category = document.getElementById("bizCategory").value.trim();
+      const phone = document.getElementById("bizPhone").value.trim();
+      const password = document.getElementById("bizPassword").value;
+
+      if (password.length < 8) {
+        msg.className = "text-xs font-semibold text-center text-red-600 mt-2";
+        msg.textContent = "Password kam se kam 8 characters ka hona chahiye.";
+        return;
       }
-      e.target.reset();
-    }
 
-    const SESSION_KEY = 'kd_session_phone';
-    const LOCAL_DB_KEY = 'kd_businesses_local';
-    let businesses = JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || '[]');
-    let currentUserPhone = localStorage.getItem(SESSION_KEY) || null;
-    let isCloudConnected = false;
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      msg.textContent = "";
 
-    function saveLocal() {
-      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(businesses));
-    }
-
-    function updateStatusUI() {
-      const badge = document.getElementById('cloud-badge');
-      const countEl = document.getElementById('home-real-count');
-      if (isCloudConnected) {
-        badge.textContent = `● ${businesses.length} Cloud Live`;
-        badge.className = "bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap";
-        countEl.textContent = businesses.length > 0 ? `${businesses.length} businesses registered live` : "Be the first verified business to register!";
-      } else {
-        badge.textContent = `● ${businesses.length} Local Live`;
-        badge.className = "bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-semibold px-2 py-1 rounded-full whitespace-nowrap";
-        countEl.textContent = businesses.length > 0 ? `${businesses.length} businesses active (Cloud sync paused on this network)` : "Ready! Register your business now.";
-      }
-    }
-
-    async function loadFromCloud() {
-      // First render instantly from local storage so app never freezes
-      updateStatusUI();
-      renderBusinesses();
-      renderProfileSection();
+      const password_hash = await hashPassword(password);
+      const payload = { name, type, category, phone, password_hash };
 
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 5000);
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/kd_businesses?select=*&order=created_at.desc`,
-          { method: "GET", headers: sbHeaders, signal: controller.signal }
-        );
-        clearTimeout(timer);
-
-        if (res.ok) {
-          businesses = (await res.json()) || [];
-          isCloudConnected = true;
-          saveLocal();
-          updateStatusUI();
-          renderBusinesses();
-          renderProfileSection();
-        }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+          method: "POST",
+          headers: getHeaders(),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const inserted = await res.json();
+        allBusinesses.unshift(inserted[0] || payload);
+        saveLocal(allBusinesses);
+        setConnectionStatus(true);
+        msg.className = "text-xs font-semibold text-center text-emerald-700 mt-2";
+        msg.textContent = "✅ Business Supabase Cloud par successfully save ho gaya!";
       } catch (err) {
-        isCloudConnected = false;
-        updateStatusUI();
+        console.warn("Save fallback to local:", err.message);
+        allBusinesses.unshift({ ...payload, id: Date.now() });
+        saveLocal(allBusinesses);
+        setConnectionStatus(false);
+        msg.className = "text-xs font-semibold text-center text-amber-700 mt-2";
+        msg.textContent = "⚠️ Cloud blocked hai — business local device par save ho gaya hai.";
       }
 
-      const params = new URLSearchParams(window.location.search);
-      const sharedPhone = params.get('biz');
-      if (sharedPhone) {
-        const found = businesses.find(b => b.phone === sharedPhone);
-        if (found) openDetailModal(found.phone);
-      }
+      renderHomeRecent();
+      renderDirectory();
+      document.getElementById("bizForm").reset();
+      btn.disabled = false;
+      btn.textContent = "Register Business Free";
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(`tab-${tabId}`)?.classList.remove("hidden");
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.className = active
-          ? "nav-btn flex-1 min-w-[60px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 whitespace-nowrap"
-          : "nav-btn flex-1 min-w-[60px] flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap";
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.className = "nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap";
       });
-
-      if (tabId === 'directory') renderBusinesses();
-      if (tabId === 'profile') renderProfileSection();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openSignupTab() {
-      switchTab('profile');
-      toggleAuthMode('signup');
-    }
-
-    function handleHomeSearch(e) {
-      e.preventDefault();
-      document.getElementById('filter-search').value = document.getElementById('home-search-input').value.trim();
-      switchTab('directory');
-    }
-
-    function toggleAuthMode(mode) {
-      const isLogin = mode === 'login';
-      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-      document.getElementById('signup-form').classList.toggle('hidden', isLogin);
-      document.getElementById('btn-show-login').className = isLogin ? "flex-1 py-2 rounded-lg bg-white shadow-sm text-slate-900" : "flex-1 py-2 rounded-lg text-slate-600";
-      document.getElementById('btn-show-signup').className = !isLogin ? "flex-1 py-2 rounded-lg bg-white shadow-sm text-slate-900" : "flex-1 py-2 rounded-lg text-slate-600";
-      document.getElementById('auth-msg').textContent = '';
-    }
-
-    async function handleSignup(e) {
-      e.preventDefault();
-      const msg = document.getElementById('auth-msg');
-      msg.textContent = '';
-      const phone = document.getElementById('su-phone').value.trim();
-
-      if (businesses.some(b => b.phone === phone)) {
-        msg.textContent = 'Yeh mobile number pehle se registered hai. Please Login karein.';
-        return;
+      const active = document.getElementById(`nav-${tabId}`);
+      if (active) {
+        active.className = "nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap";
       }
-
-      const newBiz = {
-        phone,
-        password_hash: btoa(document.getElementById('su-password').value),
-        type: document.getElementById('su-type').value,
-        name: document.getElementById('su-name').value.trim(),
-        category: document.getElementById('su-category').value,
-        city: document.getElementById('su-city').value,
-        area: document.getElementById('su-area').value.trim(),
-        public_consent: document.getElementById('su-consent').checked,
-        verified: false,
-        offerings: [],
-        created_at: new Date().toISOString()
-      };
-
-      // Try cloud first, always save locally so user never gets blocked
-      if (isCloudConnected) {
-        try {
-          await fetch(`${SUPABASE_URL}/rest/v1/kd_businesses`, {
-            method: "POST",
-            headers: sbHeaders,
-            body: JSON.stringify(newBiz)
-          });
-        } catch (err) {}
-      }
-
-      businesses.unshift(newBiz);
-      saveLocal();
-      currentUserPhone = phone;
-      localStorage.setItem(SESSION_KEY, phone);
-      e.target.reset();
-      updateStatusUI();
-      renderBusinesses();
-      renderProfileSection();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function handleLogin(e) {
-      e.preventDefault();
-      const phone = document.getElementById('login-phone').value.trim();
-      const password_hash = btoa(document.getElementById('login-password').value);
-      const user = businesses.find(b => b.phone === phone && b.password_hash === password_hash);
-      if (!user) {
-        document.getElementById('auth-msg').textContent = 'Galat mobile number ya password.';
-        return;
-      }
-      currentUserPhone = phone;
-      localStorage.setItem(SESSION_KEY, phone);
-      document.getElementById('auth-msg').textContent = '';
-      renderProfileSection();
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
     }
 
-    function handleLogout() {
-      currentUserPhone = null;
-      localStorage.removeItem(SESSION_KEY);
-      renderProfileSection();
-    }
-
-    function renderProfileSection() {
-      const user = businesses.find(b => b.phone === currentUserPhone);
-      document.getElementById('auth-view').classList.toggle('hidden', !!user);
-      document.getElementById('dashboard-view').classList.toggle('hidden', !user);
-      if (!user) return;
-
-      document.getElementById('dash-type').textContent = user.type;
-      document.getElementById('dash-name').textContent = user.name;
-      document.getElementById('dash-meta').textContent = `${user.category} • ${user.area ? user.area + ', ' : ''}${user.city} • ${user.phone}`;
-      document.getElementById('dash-verify-note').textContent = user.verified
-        ? "Verified Business (GST/OTP Checked)"
-        : "Pending verification — Contact Kaam-Dhandha on WhatsApp with GST/ID for Verified badge.";
-
-      const list = document.getElementById('my-offerings-list');
-      list.innerHTML = (!user.offerings || user.offerings.length === 0)
-        ? `<p class="text-xs text-slate-500">Abhi koi product ya service add nahi hui hai. Upar form se add karein.</p>`
-        : user.offerings.map((item, idx) => `
-          <div class="flex items-center justify-between border border-slate-200 rounded-xl px-3 py-2 text-xs bg-slate-50">
-            <div>
-              <p class="font-bold text-slate-900">${item.name}</p>
-              <p class="text-slate-600">${item.price ? `Price: ${item.price}` : 'Price on Request'} ${item.contact ? `• ${item.contact}` : ''}</p>
-            </div>
-            <button onclick="deleteOffering(${idx})" class="text-red-600 font-bold px-2">Delete</button>
-          </div>
-        `).join('');
-    }
-
-    async function handleAddOffering(e) {
-      e.preventDefault();
-      const user = businesses.find(b => b.phone === currentUserPhone);
-      if (!user) return;
-      user.offerings = [...(user.offerings || []), {
-        name: document.getElementById('item-name').value.trim(),
-        price: document.getElementById('item-price').value.trim(),
-        contact: document.getElementById('item-contact').value.trim()
-      }];
-      saveLocal();
-
-      if (isCloudConnected) {
-        try {
-          await fetch(
-            `${SUPABASE_URL}/rest/v1/kd_businesses?phone=eq.${encodeURIComponent(user.phone)}`,
-            { method: "PATCH", headers: sbHeaders, body: JSON.stringify({ offerings: user.offerings }) }
-          );
-        } catch (err) {}
-      }
-
-      e.target.reset();
-      renderProfileSection();
-      renderBusinesses();
-    }
-
-    async function deleteOffering(idx) {
-      const user = businesses.find(b => b.phone === currentUserPhone);
-      if (!user) return;
-      user.offerings.splice(idx, 1);
-      saveLocal();
-
-      if (isCloudConnected) {
-        try {
-          await fetch(
-            `${SUPABASE_URL}/rest/v1/kd_businesses?phone=eq.${encodeURIComponent(user.phone)}`,
-            { method: "PATCH", headers: sbHeaders, body: JSON.stringify({ offerings: user.offerings }) }
-          );
-        } catch (err) {}
-      }
-
-      renderProfileSection();
-      renderBusinesses();
-    }
-
-    function setCityChip(city) {
-      document.getElementById('filter-city').value = city;
-      document.querySelectorAll('.city-chip').forEach(c => {
-        const match = c.textContent === city || (city === 'All' && c.textContent === 'All India');
-        c.className = match
-          ? "city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-900 text-white whitespace-nowrap"
-          : "city-chip text-xs px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap";
-      });
-      renderBusinesses();
-    }
-
-    function renderBusinesses() {
-      const query = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
-      const cat = document.getElementById('filter-category').value;
-      const city = document.getElementById('filter-city').value;
-
-      const filtered = businesses.filter(b => {
-        const matchCat = (cat === 'All' || b.category === cat);
-        const matchCity = (city === 'All' || b.city === city);
-        const itemsText = (b.offerings || []).map(o => o.name).join(' ').toLowerCase();
-        const matchQuery = !query ||
-          b.name.toLowerCase().includes(query) ||
-          b.category.toLowerCase().includes(query) ||
-          b.city.toLowerCase().includes(query) ||
-          (b.area || '').toLowerCase().includes(query) ||
-          itemsText.includes(query);
-        return matchCat && matchCity && matchQuery;
-      });
-
-      document.getElementById('result-count').textContent = filtered.length > 0 ? `${filtered.length} Listed` : '';
-      const container = document.getElementById('business-list');
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full text-center py-10 px-4 border border-dashed border-slate-300 rounded-2xl bg-slate-50">
-            <p class="text-sm font-bold text-slate-800">Apna business sabse pehle jodein</p>
-            <p class="text-xs text-slate-500 mt-1">Batch 1 ke pehle 500 businesses ke liye registration bilkul FREE (₹0) hai.</p>
-            <button onclick="openSignupTab()" class="mt-3 bg-slate-900 text-amber-400 text-xs font-bold px-5 py-2.5 rounded-xl">
-              + Free Register Your Business
-            </button>
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(b => `
-        <div class="border border-slate-200 rounded-xl p-4 bg-white shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[10px] font-bold uppercase text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${b.type}</span>
-              ${b.verified ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Verified</span>` : ''}
-            </div>
-            <p class="font-bold text-sm text-slate-900 mt-1.5">${b.name}</p>
-            <p class="text-xs text-slate-600">${b.category} • ${b.area ? b.area + ', ' : ''}${b.city}</p>
-            <p class="text-[11px] text-slate-500 mt-1">${(b.offerings || []).length} Products/Services listed</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="openDetailModal('${b.phone}')" class="flex-1 bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold py-1.5 rounded-lg">View Details</button>
-            <a href="tel:${b.phone}" class="bg-slate-900 text-amber-400 text-xs font-bold px-3 py-1.5 rounded-lg">Call</a>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function shareBusinessLink(b) {
-      const url = `${window.location.origin}${window.location.pathname}?biz=${encodeURIComponent(b.phone)}`;
-      const msg = `*${b.name}* (${b.category})\nLocation: ${b.area ? b.area + ', ' : ''}${b.city}\nProducts/Services & Contact dekhein:\n${url}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function shareCurrentBusiness() {
-      const b = businesses.find(x => x.phone === currentUserPhone);
-      if (b) shareBusinessLink(b);
-    }
-
-    function openDetailModal(phone) {
-      const b = businesses.find(x => x.phone === phone);
-      if (!b) return;
-      document.getElementById('modal-type').textContent = b.type;
-      document.getElementById('modal-verified').classList.toggle('hidden', !b.verified);
-      document.getElementById('modal-name').textContent = b.name;
-      document.getElementById('modal-meta').textContent = `${b.category} • ${b.area ? b.area + ', ' : ''}${b.city}`;
-      document.getElementById('modal-phone-text').textContent = `Phone: ${b.phone}`;
-      document.getElementById('modal-call-btn').href = `tel:${b.phone}`;
-      document.getElementById('modal-share-btn').onclick = () => shareBusinessLink(b);
-
-      const off = b.offerings || [];
-      document.getElementById('modal-offerings').innerHTML = off.length === 0
-        ? `<p class="text-xs text-slate-500">No products or services added yet.</p>`
-        : off.map(item => `
-            <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50 text-xs flex justify-between gap-2">
-              <div>
-                <p class="font-bold text-slate-900">${item.name}</p>
-                ${item.contact ? `<p class="text-slate-600">Service No: ${item.contact}</p>` : ''}
-              </div>
-              <span class="font-semibold text-indigo-800 whitespace-nowrap">${item.price || 'Price on Request'}</span>
-            </div>`).join('');
-
-      document.getElementById('detail-modal').classList.remove('hidden');
-    }
-
-    function closeDetailModal() {
-      document.getElementById('detail-modal').classList.add('hidden');
-    }
-
-    function openInfoModal(kind) {
-      const content = {
-        about: {
-          title: "About Kaam-Dhandha",
-          body: "<p><strong>Kaam-Dhandha — Har Dhandhe Ka Ecosystem</strong> ek all-India B2B directory, verified business services aur rozgar platform hai jahan manufacturers, traders, service providers aur job seekers seedhe connect ho sakte hain.</p>"
-        },
-        privacy: {
-          title: "Privacy Policy",
-          body: "<p>Aapka business data sirf aapke explicit consent ke baad public directory me dikhaya jata hai. Hum aapka personal data kisi third party ko sell nahi karte. Kisi bhi listing ko hatane ya update karne ke liye WhatsApp support se sampark karein.</p>"
-        },
-        terms: {
-          title: "Terms of Use",
-          body: "<p>Kaam-Dhandha sirf ek discovery aur connection platform hai. Kisi bhi financial transaction, payment ya loan se pehle samne wali party ki GST/identity ki jaanch khud karein. <strong>Verified</strong> badge sirf un businesses ko diya jata hai jinki details admin dwara check ki gayi hon.</p>"
-        },
-        contact: {
-          title: "Contact Kaam-Dhandha",
-          body: "<p>Listing support, GST verification ya business inquiry ke liye WhatsApp button par click karke seedhe hamari team se baat karein.</p>"
-        }
-      }[kind];
-
-      document.getElementById('info-title').textContent = content.title;
-      document.getElementById('info-body').innerHTML = content.body;
-      document.getElementById('info-modal').classList.remove('hidden');
-    }
-
-    populateDropdowns();
-    loadFromCloud();
+    // Init
+    fetchBusinesses();
   </script>
 </body>
 </html>
