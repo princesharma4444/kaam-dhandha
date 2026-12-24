@@ -546,7 +546,7 @@ function stripLocalFlags(b) {
   return copy;
 }
 
-// Push local-only entries to cloud (upsert on phone). Returns true if all synced.
+// Push only _pendingSync entries to cloud (upsert on phone). Returns true if all synced.
 async function syncPending(manual) {
   const pending = pendingList();
   if (pending.length === 0) { updateStatusUI(); return true; }
@@ -588,18 +588,20 @@ async function loadFromCloud() {
       return;
     }
     const cloudRows = (await res.json()) || [];
-    // Merge: cloud rows win; keep local-only entries (not in cloud) and mark them pending.
-    const cloudPhones = new Set(cloudRows.map(b => b.phone));
-    const localOnly = businesses.filter(b => !cloudPhones.has(b.phone))
-      .map(b => Object.assign({}, b, { _pendingSync: true }));
-    businesses = cloudRows.concat(localOnly);
+    // Cloud is authoritative. Only local entries explicitly marked _pendingSync
+    // (created/edited here while a cloud save failed) are kept and pushed.
+    // A previously-synced entry (no _pendingSync) that is absent from cloud was
+    // deleted on the server: drop it locally, never re-push it (no resurrection).
+    const pendingLocal = businesses.filter(b => b._pendingSync);
+    const pendingPhones = new Set(pendingLocal.map(b => b.phone));
+    businesses = cloudRows.filter(b => !pendingPhones.has(b.phone)).concat(pendingLocal);
     cloudState = "live";
     lastSyncError = "";
     saveLocal();
     updateStatusUI();
     renderBusinesses();
     renderProfileSection();
-    if (localOnly.length > 0) await syncPending(false);
+    if (pendingLocal.length > 0) await syncPending(false);
   } catch (err) {
     cloudState = pendingList().length ? "pending" : "local";
     lastSyncError = err.name === "AbortError" ? "cloud ne time par jawab nahi diya (timeout)" : "network error — internet check karein";
